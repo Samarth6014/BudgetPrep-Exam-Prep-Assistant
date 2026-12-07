@@ -1,0 +1,26 @@
+PROJECT TITLE
+BudgetPrep - Exam Prep Assistant
+
+DOMAIN
+EdTech / Competitive Exam Preparation
+
+PROBLEM STATEMENT
+Competitive-exam aspirants (UPSC, Banking, SSC and others) must study India's Union Budget, but the official Budget speech is long, its section headings change every year, and finding everything said about one topic means reading the whole document. Secondary summaries from coaching material and news are convenient but cannot easily be traced to the paragraph they came from. General-purpose AI chatbots can generate answers and quiz questions, but they may mix up years, invent figures or schemes, and rarely cite the exact source.
+
+BudgetPrep addresses this with a retrieval-augmented web application. A student selects a Budget year and a topic. The system retrieves the relevant paragraphs from that year's official Union Budget speech (https://www.indiabudget.gov.in/), generates a short summary and five multiple-choice questions only from those paragraphs, validates every item in code against its cited text, and shows the original source paragraph with its page and paragraph number. If the retrieved text cannot support five good questions, or the request is outside the Budget speeches, the system says so clearly instead of answering from the model's general knowledge.
+
+OBJECTIVES
+1. Extract official Budget speech text with year, page and paragraph number preserved.
+2. Retrieve relevant paragraphs by semantic search filtered by Budget year.
+3. Generate a cited topic summary.
+4. Generate exactly five four-option MCQs with answers, explanations and source citations when evidence allows.
+5. Validate all generated content in code before display.
+6. Provide an interactive quiz with scoring and source viewing.
+7. Decline out-of-scope requests and report insufficient evidence clearly.
+8. Evaluate retrieval quality, MCQ correctness and citation accuracy with measured results.
+
+SCOPE (VERSION 1)
+Six English Union Budget speeches from 2022-23 to 2026-27, a fixed list of exam-relevant topics, and a web application with frontend, backend API and cloud database.
+
+STATUS
+Proposed system. Not yet implemented.
