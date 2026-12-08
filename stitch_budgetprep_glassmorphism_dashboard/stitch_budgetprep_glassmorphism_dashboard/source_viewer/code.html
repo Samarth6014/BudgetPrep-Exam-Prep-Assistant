@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source Viewer — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 22px 48px -12px rgba(15,36,30,0.45), 0 6px 16px -4px rgba(15,36,30,0.2); }
+    .well-3d { box-shadow: inset 0 1px 3px rgba(24,60,50,0.08), 0 4px 12px -4px rgba(24,60,50,0.06); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 4px 12px -2px rgba(24,60,50,0.24); transition: transform 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1), background-color 180ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-deep-forest-green text-warm-parchment font-body min-h-[1024px] relative overflow-x-hidden flex items-center justify-center p-gutter-md md:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Soft Forest Ambient Lighting -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-dark-surface-container-highest/45 blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-muted-copper/15 blur-3xl"></div>
+  </div>
+
+  <!-- Source Viewer Modal / Detail Card -->
+  <main class="w-full max-w-3xl">
+    <article role="dialog" aria-labelledby="source-viewer-title" aria-describedby="source-viewer-quote" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="surface-3d-light rounded-xl bg-pure-white/95 backdrop-blur-xl text-charcoal border border-warm-stone p-6 md:p-8 shadow-2xl flex flex-col gap-gutter-lg">
+      <!-- Modal Header -->
+      <header class="flex items-start justify-between gap-4 pb-4 border-b border-warm-stone">
+        <div class="flex flex-col gap-2">
+          <span class="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-deep-forest-green text-on-forest font-label text-label-sm" data-design-text-token="label-sm">
+            2025–26 · Full · Part A · Enhanced Credit through KCC
+          </span>
+          <h1 id="source-viewer-title" class="font-headline text-headline-md md:text-headline-lg text-charcoal" data-design-text-token="headline-md">
+            Official Budget Speech Source
+          </h1>
+        </div>
+        <button type="button" aria-label="Close source viewer" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Citation Metadata Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-sm text-copper-deep" aria-hidden="true">format_list_numbered</span>
+          Para 22
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-sm text-copper-deep" aria-hidden="true">description</span>
+          Page 9
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+          Verbatim Official Text
+        </span>
+      </div>
+
+      <!-- Verbatim Quote Panel -->
+      <div id="source-viewer-quote" class="well-3d rounded-lg bg-warm-parchment border-l-4 border-muted-copper p-5 md:p-6 flex flex-col gap-3">
+        <span class="font-label text-label-sm text-copper-deep uppercase tracking-wider" data-design-text-token="label-sm">Printed Speech Excerpt</span>
+        <blockquote class="font-body text-body-lg text-charcoal text-pretty leading-relaxed" data-design-text-token="body-lg">
+          &#34;Kisan Credit Cards (KCC) facilitate short term loans for 7.7 crore farmers, fishermen, and dairy farmers. The loan limit under the Modified Interest Subvention Scheme will be enhanced from ₹3 lakh to 5 lakh for loans taken through the KCC.&#34;
+        </blockquote>
+      </div>
+
+      <!-- Footer Actions -->
+      <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-warm-stone">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Source: Ministry of Finance · indiabudget.gov.in</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" class="btn-3d px-4 py-2.5 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            Back to Summary
+          </button>
+          <a href="https://www.indiabudget.gov.in" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-3d inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Open Official PDF (Page 9)</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+
+</body></html>

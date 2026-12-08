@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Setup &amp; Pre-Exam Rules — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 14px 32px -10px rgba(24,60,50,0.14), 0 3px 8px -2px rgba(24,60,50,0.06); }
+    .surface-3d-dark { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 36px -10px rgba(15,36,30,0.45); }
+    .tilt-3d { transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2,0,0,1), box-shadow 220ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 4px 12px -2px rgba(24,60,50,0.22); transition: transform 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1), background-color 180ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-3d, .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-warm-parchment text-charcoal font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-deep-forest-green/95 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#dashboard" class="flex items-center gap-2.5 text-pure-white">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high border border-muted-copper/50 text-warm-parchment">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Primary navigation">
+          <a href="#dashboard" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#study" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Study</a>
+          <a href="#exam" aria-current="page" class="px-3.5 py-2 rounded-md bg-dark-surface-container-high text-warm-parchment border border-muted-copper/60 font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-soft-sage" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-warm-parchment" data-design-text-token="label-sm">Aarav Mehta · UPSC CSE</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="w-72 rounded-r-xl bg-deep-forest-green text-warm-parchment border-r border-dark-outline-variant p-6 shadow-2xl backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+      <h2 id="drawer-title" class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="mt-4 flex flex-col gap-2">
+      <a href="#dashboard" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+      <a href="#study" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Study</a>
+      <a href="#exam" class="px-3.5 py-2.5 rounded-md bg-dark-surface-container-high text-warm-parchment font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+    </nav>
+  </dialog>
+
+  <!-- Deep Forest Green Editorial Header -->
+  <section class="bg-deep-forest-green text-on-forest border-b border-dark-outline-variant">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+      <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">Validated Question Bank · Timed Assessment</span>
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-pure-white mt-1" data-design-text-token="display-lg">
+        Configure Timed Exam
+      </h1>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Selectors -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <article class="surface-3d-light tilt-3d rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">1. Select Speech(es) &amp; Topic(s)</h2>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Budget Speeches</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="px-3.5 py-2 rounded-md bg-deep-forest-green text-on-forest border border-deep-forest-green font-label text-label-lg" data-design-text-token="label-lg">2025–26 Full</button>
+              <button type="button" class="px-3.5 py-2 rounded-md bg-deep-forest-green text-on-forest border border-deep-forest-green font-label text-label-lg" data-design-text-token="label-lg">2024–25 Full</button>
+              <button type="button" class="px-3.5 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg" data-design-text-token="label-lg">2024–25 Interim</button>
+              <button type="button" class="px-3.5 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg" data-design-text-token="label-lg">2023–24 Full</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Topics Included</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="px-3 py-1.5 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Agriculture</button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Banking &amp; Financial Sector</button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-warm-parchment text-light-on-surface-variant border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">Income Tax</button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-warm-parchment text-light-on-surface-variant border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">Infrastructure</button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-warm-parchment text-light-on-surface-variant border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">MSME &amp; Industry</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-3d-light tilt-3d rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">2. Question Count &amp; Duration</h2>
+            <span id="duration-pill" class="px-3 py-1 rounded-full bg-warm-parchment text-copper-deep border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Fixed Duration: 15 min 00s</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="setCount(5, &#39;07 min 30s&#39;, this)" class="q-btn btn-3d py-3 px-4 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-headline text-title-lg tabular-nums" data-design-text-token="title-lg">5 MCQs</button>
+            <button type="button" onclick="setCount(10, &#39;15 min 00s&#39;, this)" class="q-btn btn-3d py-3 px-4 rounded-md bg-deep-forest-green text-on-forest border-2 border-muted-copper font-headline text-title-lg tabular-nums" data-design-text-token="title-lg">10 MCQs</button>
+            <button type="button" onclick="setCount(15, &#39;22 min 30s&#39;, this)" class="q-btn btn-3d py-3 px-4 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-headline text-title-lg tabular-nums" data-design-text-token="title-lg">15 MCQs</button>
+            <button type="button" onclick="setCount(20, &#39;30 min 00s&#39;, this)" class="q-btn btn-3d py-3 px-4 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-headline text-title-lg tabular-nums" data-design-text-token="title-lg">20 MCQs</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right: Mandatory Pre-Exam Rules Warning Card -->
+      <aside class="lg:col-span-5">
+        <article class="surface-3d-dark tilt-3d rounded-xl bg-deep-forest-green text-warm-parchment border-2 border-muted-copper p-6 shadow-xl flex flex-col gap-gutter-md">
+          <header class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-secondary border border-muted-copper/60 shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gavel</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-headline-md text-pure-white" data-design-text-token="headline-md">Mandatory Pre-Exam Rules</h2>
+              <p class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">Read before starting the timer</p>
+            </div>
+          </header>
+
+          <ul class="flex flex-col gap-3 font-body text-body-md text-warm-stone">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-dark-secondary text-title-md mt-0.5 shrink-0" aria-hidden="true">tab_unselected</span>
+              <span data-design-text-token="body-md">Switching browser tabs, clicking the address bar, or minimising the window immediately ends the exam and auto-submits saved answers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-soft-sage text-title-md mt-0.5 shrink-0" aria-hidden="true">calculate</span>
+              <span data-design-text-token="body-md">Scoring: <strong class="text-pure-white">+1</strong> base mark per correct answer, <strong class="text-pure-white">0</strong> for wrong/unanswered, plus a time bonus (<strong class="text-pure-white">0.5 × unused share</strong> of the question&#39;s allocated time) for correct answers only.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-warm-parchment text-title-md mt-0.5 shrink-0" aria-hidden="true">visibility</span>
+              <span data-design-text-token="body-md">Browser monitoring covers leaving the exam window only.</span>
+            </li>
+          </ul>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-md bg-dark-surface-container border border-dark-outline-variant cursor-pointer">
+            <input id="agree-rules" type="checkbox" onchange="toggleStartBtn()" class="rounded-sm bg-dark-surface-container-lowest border-soft-sage text-muted-copper focus:ring-muted-copper">
+            <span class="font-label text-label-lg text-pure-white" data-design-text-token="label-lg">I understand the window-focus and scoring rules.</span>
+          </label>
+
+          <button id="start-exam-btn" type="button" disabled class="btn-3d w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-dark-surface-container-highest text-warm-stone border border-dark-outline-variant cursor-not-allowed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">I understand &amp; Start Exam</span>
+          </button>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function setCount(count, duration, el) {
+      document.getElementById('duration-pill').textContent = 'Fixed Duration: ' + duration;
+      document.querySelectorAll('.q-btn').forEach(b => {
+        b.classList.remove('bg-deep-forest-green', 'text-on-forest', 'border-2', 'border-muted-copper');
+        b.classList.add('bg-warm-parchment', 'text-charcoal', 'border', 'border-warm-stone');
+      });
+      el.classList.remove('bg-warm-parchment', 'text-charcoal', 'border', 'border-warm-stone');
+      el.classList.add('bg-deep-forest-green', 'text-on-forest', 'border-2', 'border-muted-copper');
+    }
+
+    function toggleStartBtn() {
+      const checked = document.getElementById('agree-rules').checked;
+      const btn = document.getElementById('start-exam-btn');
+      btn.disabled = !checked;
+      btn.classList.toggle('bg-dark-surface-container-highest', !checked);
+      btn.classList.toggle('text-warm-stone', !checked);
+      btn.classList.toggle('cursor-not-allowed', !checked);
+      btn.classList.toggle('bg-muted-copper', checked);
+      btn.classList.toggle('text-on-copper', checked);
+      btn.classList.toggle('hover:bg-dark-secondary', checked);
+    }
+
+    (function () {
+      if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    })();
+  </script>
+
+
+</body></html>

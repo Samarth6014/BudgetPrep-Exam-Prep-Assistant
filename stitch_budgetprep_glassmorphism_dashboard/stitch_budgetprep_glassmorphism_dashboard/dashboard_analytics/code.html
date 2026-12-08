@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard &amp; Analytics — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawStroke {
+      from { stroke-dashoffset: 620; }
+      to { stroke-dashoffset: 0; }
+    }
+    .reveal-1 { animation: fadeUp 460ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .reveal-2 { animation: fadeUp 460ms cubic-bezier(0.2, 0, 0, 1) 120ms both; }
+    .reveal-3 { animation: fadeUp 460ms cubic-bezier(0.2, 0, 0, 1) 220ms both; }
+    .chart-line { stroke-dasharray: 620; animation: drawStroke 1100ms cubic-bezier(0.2, 0, 0, 1) 200ms both; }
+    .tilt-card { transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1); }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 14px 30px -10px rgba(24,60,50,0.12), 0 3px 8px -2px rgba(24,60,50,0.06); }
+    .surface-3d-dark { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 36px -10px rgba(15,36,30,0.45); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 4px 12px -2px rgba(24,60,50,0.24); transition: transform 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1), background-color 180ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    .doc-3d { transform: perspective(1100px) rotateY(-8deg) rotateX(4deg); transition: transform 420ms cubic-bezier(0.2, 0, 0, 1); }
+    .doc-3d:hover { transform: perspective(1100px) rotateY(-3deg) rotateX(1deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-1, .reveal-2, .reveal-3, .chart-line { animation: none !important; }
+      .tilt-card, .doc-3d, .doc-3d:hover, .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-warm-parchment text-charcoal font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header (No Search Box, No Chat Input) -->
+  <header class="sticky top-0 z-30 bg-deep-forest-green/95 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#dashboard" class="flex items-center gap-2.5 text-pure-white">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high border border-muted-copper/50 text-warm-parchment">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Primary navigation">
+          <a href="#dashboard" aria-current="page" class="px-3.5 py-2 rounded-md bg-dark-surface-container-high text-warm-parchment border border-muted-copper/60 font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#study" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Study</a>
+          <a href="#exam" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Timed Exam</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-soft-sage" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-warm-parchment" data-design-text-token="label-sm">Aarav Mehta · UPSC CSE</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="w-72 rounded-r-xl bg-deep-forest-green text-warm-parchment border-r border-dark-outline-variant p-6 shadow-2xl backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+      <h2 id="drawer-title" class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="mt-4 flex flex-col gap-2">
+      <a href="#dashboard" class="px-3.5 py-2.5 rounded-md bg-dark-surface-container-high text-warm-parchment font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+      <a href="#study" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Study</a>
+      <a href="#exam" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+    </nav>
+  </dialog>
+
+  <!-- SIGNATURE HERO EXPERIENCE (Deep Forest Green + 3D Layered Budget Document) -->
+  <section class="bg-deep-forest-green text-on-forest relative overflow-hidden border-b border-dark-outline-variant">
+    <!-- Soft Forest-Green Ambient Lighting -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-32 left-1/3 w-96 h-96 rounded-full bg-dark-surface-container-highest/55 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/6 w-80 h-80 rounded-full bg-muted-copper/15 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center relative z-10">
+      <!-- Hero Editorial Copy -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg reveal-1">
+        <div class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-muted-copper" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">Union Budget 2025–26 Edition · Verified Archive</span>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+          Prepare smarter. Understand deeper. Achieve more.
+        </h1>
+
+        <p class="font-body text-body-lg text-warm-stone text-pretty max-w-2xl" data-design-text-token="body-lg">
+          Your structured companion for mastering India&#39;s Union Budget through verified study material and timed practice.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+          <a href="#study" class="btn-3d inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-muted-copper text-on-copper border border-muted-copper hover:bg-dark-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Study a Budget Speech</span>
+          </a>
+          <a href="#exam" class="btn-3d inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-dark-surface-container/80 backdrop-blur-md text-warm-parchment border border-dark-outline-variant hover:border-muted-copper transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Take Timed Exam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dimensional 3D Layered Budget Document Composition -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end reveal-2">
+        <div class="relative w-full max-w-md">
+          <!-- Back Translucent Parchment Sheet -->
+          <div class="hidden sm:block absolute -top-4 -right-3 w-full h-full rounded-xl bg-warm-parchment/15 backdrop-blur-sm border border-warm-stone/25 transform rotate-3" aria-hidden="true"></div>
+          <!-- Middle Frosted Forest Layer -->
+          <div class="hidden sm:block absolute -bottom-3 -left-3 w-full h-full rounded-xl bg-dark-surface-container/70 backdrop-blur-md border border-muted-copper/35 -rotate-2" aria-hidden="true"></div>
+
+          <!-- Primary 3D Editorial Document Object -->
+          <article class="doc-3d relative rounded-xl bg-warm-parchment text-charcoal border border-warm-stone p-6 shadow-2xl flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-copper-deep" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-copper-deep uppercase tracking-wider" data-design-text-token="label-sm">Ministry of Finance · Part A</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 22 · p. 9</span>
+            </div>
+
+            <div>
+              <h2 class="font-headline text-headline-md text-deep-forest-green" data-design-text-token="headline-md">
+                Union Budget 2025–26
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1.5" data-design-text-token="body-md">
+                &#34;The loan limit under the Modified Interest Subvention Scheme will be enhanced from ₹3 lakh to ₹5 lakh for KCC.&#34;
+              </p>
+            </div>
+
+            <div class="h-px bg-muted-copper/40"></div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-md bg-pure-white p-2.5 border border-warm-stone">
+                <span class="font-headline text-title-lg text-deep-forest-green tabular-nums block" data-design-text-token="title-lg">10</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Speeches</span>
+              </div>
+              <div class="rounded-md bg-pure-white p-2.5 border border-warm-stone">
+                <span class="font-headline text-title-lg text-copper-deep tabular-nums block" data-design-text-token="title-lg">92</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Citations</span>
+              </div>
+              <div class="rounded-md bg-pure-white p-2.5 border border-warm-stone">
+                <span class="font-headline text-title-lg text-deep-forest-green tabular-nums block" data-design-text-token="title-lg">84%</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Accuracy</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY PROGRESS STORYTELLING + ASYMMETRICAL BENTO ANALYTICS -->
+  <main class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Signature Scroll Interaction: Sticky Left Anchor + Progressive Analytics Column -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Sticky Learning-Progress Anchor -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg reveal-2">
+        <!-- Tile 1: Daily Learning Streak (Deep Forest Green Anchor Card) -->
+        <article class="surface-3d-dark tilt-card rounded-xl bg-deep-forest-green text-warm-parchment border border-dark-outline-variant p-6 shadow-xl flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-pure-white" data-design-text-token="headline-md">Daily Learning Streak</h2>
+              <p class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">Consecutive active study days</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-muted-copper/60 text-dark-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+            </span>
+          </header>
+
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-headline-lg text-pure-white tabular-nums" data-design-text-token="headline-lg">14</span>
+            <span class="font-label text-label-lg text-soft-sage" data-design-text-token="label-lg">Days Running</span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center pt-2 border-t border-dark-outline-variant">
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">M</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">T</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">W</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">T</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">F</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-sage-container text-on-sage-container border border-soft-sage/50 inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">S</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 rounded-full bg-dark-surface-container-highest border border-muted-copper inline-flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-muted-copper"></span>
+              </span>
+              <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">S</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 2: Level & Badges (Pure White Editorial Card with Progress Ring) -->
+        <article class="surface-3d-light tilt-card rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Level 7 · Fiscal Analyst</span>
+              <h2 class="font-headline text-headline-md text-charcoal mt-0.5" data-design-text-token="headline-md">Level &amp; Badges</h2>
+            </div>
+            <!-- Progress Ring SVG -->
+            <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 44 44" class="w-14 h-14 -rotate-90" aria-hidden="true">
+                <circle cx="22" cy="22" r="18" fill="none" stroke="#EAE4D6" stroke-width="4"></circle>
+                <circle cx="22" cy="22" r="18" fill="none" stroke="#B47752" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="20" stroke-linecap="round"></circle>
+              </svg>
+              <span class="absolute font-label text-label-sm text-charcoal tabular-nums" data-design-text-token="label-sm">82%</span>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Progress to Level 8</span>
+              <span class="font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">2,480 / 3,000 XP</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden border border-warm-stone">
+              <div class="h-full rounded-full bg-deep-forest-green" style="width: 82%;"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">military_tech</span>
+              KCC &amp; Agri Master
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-muted-copper font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">bolt</span>
+              Speed Bonus 3x
+            </span>
+          </div>
+        </article>
+      </aside>
+
+      <!-- Right Progressive Bento Analytics Column -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg reveal-3">
+        <!-- Tile 3: Recent Scores & Performance Graph -->
+        <article class="surface-3d-light tilt-card rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Recent Scores &amp; Performance</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Accuracy % &amp; Base + Time-Bonus trend across last 6 timed exams</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-deep-forest-green" data-design-text-token="label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-deep-forest-green"></span> Accuracy %
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-muted-copper"></span> Time Bonus
+              </span>
+            </div>
+          </header>
+
+          <div class="w-full rounded-lg bg-warm-parchment border border-warm-stone p-4">
+            <svg viewBox="0 0 560 195" class="w-full h-52" role="img" aria-label="Performance trend across last 6 exams showing accuracy rising from 60% to 85%">
+              <defs>
+                <linearGradient id="forestArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#183C32" stop-opacity="0.22"></stop>
+                  <stop offset="100%" stop-color="#183C32" stop-opacity="0.01"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="44" y1="30" x2="540" y2="30" stroke="#D8CDBB" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="44" y1="75" x2="540" y2="75" stroke="#D8CDBB" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="44" y1="120" x2="540" y2="120" stroke="#D8CDBB" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="44" y1="160" x2="540" y2="160" stroke="#D8CDBB" stroke-width="1"></line>
+
+              <text x="8" y="34" fill="#404944" font-size="11" font-family="Manrope">100%</text>
+              <text x="14" y="79" fill="#404944" font-size="11" font-family="Manrope">75%</text>
+              <text x="14" y="124" fill="#404944" font-size="11" font-family="Manrope">50%</text>
+
+              <path d="M58,105 L152,90 L246,98 L340,68 L434,58 L526,44 L526,160 L58,160 Z" fill="url(#forestArea)"></path>
+              <polyline class="chart-line" fill="none" stroke="#183C32" stroke-width="2.5" points="58,105 152,90 246,98 340,68 434,58 526,44"></polyline>
+              <polyline class="chart-line" fill="none" stroke="#B47752" stroke-width="2" stroke-dasharray="5 3" points="58,132 152,122 246,126 340,104 434,96 526,82"></polyline>
+
+              <circle cx="58" cy="105" r="4" fill="#183C32"></circle>
+              <circle cx="152" cy="90" r="4" fill="#183C32"></circle>
+              <circle cx="246" cy="98" r="4" fill="#183C32"></circle>
+              <circle cx="340" cy="68" r="4" fill="#183C32"></circle>
+              <circle cx="434" cy="58" r="4" fill="#183C32"></circle>
+              <circle cx="526" cy="44" r="5" fill="#B47752" stroke="#FFFFFF" stroke-width="2"></circle>
+
+              <text x="46" y="180" fill="#404944" font-size="11" font-family="Manrope">Ex 1</text>
+              <text x="140" y="180" fill="#404944" font-size="11" font-family="Manrope">Ex 2</text>
+              <text x="234" y="180" fill="#404944" font-size="11" font-family="Manrope">Ex 3</text>
+              <text x="328" y="180" fill="#404944" font-size="11" font-family="Manrope">Ex 4</text>
+              <text x="422" y="180" fill="#404944" font-size="11" font-family="Manrope">Ex 5</text>
+              <text x="514" y="180" fill="#183C32" font-size="11" font-weight="600" font-family="Manrope">Ex 6</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Asymmetric Split Row: Topic Strengths (7 cols) + Active Study Target (5 cols) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Tile 4: Topic Strengths & Weaknesses -->
+          <article class="md:col-span-7 surface-3d-light tilt-card rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col justify-between gap-gutter-md">
+            <header>
+              <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Topic Strengths &amp; Weaknesses</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Accuracy across Union Budget domains</p>
+            </header>
+
+            <div class="flex flex-col gap-3.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-body text-body-md text-charcoal" data-design-text-token="body-md">Agriculture</span>
+                  <span class="font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">88%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-deep-forest-green" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-body text-body-md text-charcoal" data-design-text-token="body-md">Banking &amp; Financial Sector</span>
+                  <span class="font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">81%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-soft-sage" style="width: 81%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-body text-body-md text-charcoal" data-design-text-token="body-md">Income Tax</span>
+                  <span class="font-label text-label-sm text-copper-deep tabular-nums" data-design-text-token="label-sm">74%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-muted-copper" style="width: 74%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-body text-body-md text-charcoal" data-design-text-token="body-md">MSME &amp; Industry</span>
+                  <span class="font-label text-label-sm text-light-error tabular-nums" data-design-text-token="label-sm">54%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-error" style="width: 54%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 5: Active Study Target (Selective Frosted Glass over Warm Stone) -->
+          <article class="md:col-span-5 surface-3d-light tilt-card rounded-xl bg-pure-white/75 backdrop-blur-md border border-warm-stone p-6 shadow-md flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">2025–26 Full</span>
+                <h2 class="font-headline text-headline-md text-charcoal mt-0.5" data-design-text-token="headline-md">Active Study Target</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">5 / 7 Read</span>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Continue Agriculture (Para 22 · KCC Enhancement) or launch a 10-question timed exam across 2024–25 and 2025–26 speeches.
+            </p>
+
+            <footer class="pt-3 border-t border-warm-stone flex items-center justify-between gap-2">
+              <a href="#resume" class="inline-flex items-center gap-1.5 font-label text-label-lg text-deep-forest-green hover:text-copper-deep transition-colors duration-state-change" data-design-text-token="label-lg">
+                Resume Agriculture
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Tile 6: Exam History Table -->
+        <article class="surface-3d-light rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Exam History</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Recent timed attempts with base marks, time bonus, and window status</p>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-warm-stone text-light-on-surface-variant">
+                  <th class="py-3 pr-4 font-label text-label-sm" data-design-text-token="label-sm">Date</th>
+                  <th class="py-3 px-4 font-label text-label-sm" data-design-text-token="label-sm">Speech &amp; Topics</th>
+                  <th class="py-3 px-4 font-label text-label-sm" data-design-text-token="label-sm">Base + Bonus</th>
+                  <th class="py-3 pl-4 font-label text-label-sm" data-design-text-token="label-sm">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-warm-stone">
+                <tr>
+                  <td class="py-3.5 pr-4 font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">07 Dec 2026</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-charcoal" data-design-text-token="body-md">2025–26 Full · Agriculture &amp; Banking (10 MCQs)</td>
+                  <td class="py-3.5 px-4 font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">8.0 + 2.35 = 10.35</td>
+                  <td class="py-3.5 pl-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">05 Dec 2026</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-charcoal" data-design-text-token="body-md">2024–25 Full · Income Tax &amp; MSME (15 MCQs)</td>
+                  <td class="py-3.5 px-4 font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">11.0 + 2.80 = 13.80</td>
+                  <td class="py-3.5 pl-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">02 Dec 2026</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-charcoal" data-design-text-token="body-md">2024–25 Interim · Infrastructure (5 MCQs)</td>
+                  <td class="py-3.5 px-4 font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2.0 + 0.45 = 2.45</td>
+                  <td class="py-3.5 pl-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-muted-copper font-label text-label-sm" data-design-text-token="label-sm">Ended: left exam window</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    })();
+  </script>
+
+
+</body></html>

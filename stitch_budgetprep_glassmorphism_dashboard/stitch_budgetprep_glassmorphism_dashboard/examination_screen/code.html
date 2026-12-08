@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination Screen — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 24px 48px -12px rgba(15,36,30,0.45), 0 6px 16px -4px rgba(15,36,30,0.2); }
+    .well-3d { box-shadow: inset 0 1px 2px rgba(24,60,50,0.06), 0 2px 6px -2px rgba(24,60,50,0.05); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 3px 10px -2px rgba(24,60,50,0.22); transition: transform 140ms cubic-bezier(0.2,0,0,1), background-color 160ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-deep-forest-green text-warm-parchment font-body min-h-[1024px] relative overflow-x-hidden flex flex-col justify-center items-center px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Distraction-Free Single-Question Editorial Card (No App Nav, No Decorative Motion) -->
+  <main class="w-full max-w-3xl flex flex-col gap-gutter-md">
+    <article class="surface-3d-light rounded-xl bg-pure-white text-charcoal border border-warm-stone p-6 md:p-8 shadow-2xl flex flex-col gap-gutter-lg">
+      <!-- Top Bar -->
+      <header class="flex flex-col gap-3 pb-4 border-b border-warm-stone">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-deep-forest-green text-on-forest font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Question 3 of 10</span>
+            <span class="px-3 py-1 rounded-full bg-warm-parchment text-copper-deep border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">Numerical</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">cloud_done</span>
+              Saved
+            </span>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-muted-copper">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+            <span class="font-label text-title-md tabular-nums" data-design-text-token="title-md">11:42</span>
+          </div>
+        </div>
+
+        <!-- Per-question allocated time progress bar -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Question Time Bonus Window (90s allocated)</span>
+            <span class="font-label text-label-sm tabular-nums text-copper-deep" data-design-text-token="label-sm">64s remaining</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden border border-warm-stone">
+            <div class="h-full rounded-full bg-deep-forest-green" style="width: 71%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Question Text -->
+      <section class="flex flex-col gap-2">
+        <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">2025–26 Full · Agriculture</span>
+        <h1 class="font-headline text-headline-md text-charcoal text-pretty" data-design-text-token="headline-md">
+          Under the Union Budget 2025–26, the short-term loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to what amount?
+        </h1>
+      </section>
+
+      <!-- 4 Large Tappable Option Cards (A-D) -->
+      <fieldset class="flex flex-col gap-3">
+        <legend class="sr-only">Select one option</legend>
+
+        <button type="button" onclick="selectOption(this)" class="opt-card well-3d text-left w-full rounded-lg bg-warm-parchment border border-warm-stone p-4 hover:border-muted-copper flex items-center gap-4">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-pure-white text-charcoal border border-warm-stone font-label text-label-lg shrink-0" data-design-text-token="label-lg">A</span>
+          <span class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">₹4 lakh for allied dairy and fisheries loans only</span>
+        </button>
+
+        <button type="button" onclick="selectOption(this)" class="opt-card well-3d text-left w-full rounded-lg bg-sage-tint border-2 border-deep-forest-green p-4 flex items-center gap-4">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg shrink-0" data-design-text-token="label-lg">B</span>
+          <span class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">₹5 lakh for loans taken through the Kisan Credit Card</span>
+        </button>
+
+        <button type="button" onclick="selectOption(this)" class="opt-card well-3d text-left w-full rounded-lg bg-warm-parchment border border-warm-stone p-4 hover:border-muted-copper flex items-center gap-4">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-pure-white text-charcoal border border-warm-stone font-label text-label-lg shrink-0" data-design-text-token="label-lg">C</span>
+          <span class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">₹6 lakh for PM Dhan-Dhaanya Krishi Yojana districts</span>
+        </button>
+
+        <button type="button" onclick="selectOption(this)" class="opt-card well-3d text-left w-full rounded-lg bg-warm-parchment border border-warm-stone p-4 hover:border-muted-copper flex items-center gap-4">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-pure-white text-charcoal border border-warm-stone font-label text-label-lg shrink-0" data-design-text-token="label-lg">D</span>
+          <span class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">₹7.5 lakh with zero collateral requirement</span>
+        </button>
+      </fieldset>
+
+      <!-- Bottom Bar -->
+      <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-warm-stone">
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            Previous
+          </button>
+          <button type="button" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high font-label text-label-lg" data-design-text-token="label-lg">
+            Next
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;submit-exam-modal&#39;).showModal()" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-copper-deep text-on-copper-deep hover:bg-light-secondary font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+          Submit Exam
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- In-Page Confirmation Modal (Never Browser Alerts) -->
+  <dialog id="submit-exam-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="submit-title" aria-describedby="submit-body" class="w-full max-w-md rounded-xl bg-pure-white text-charcoal border border-warm-stone p-6 shadow-2xl backdrop:bg-light-scrim/60">
+    <header class="mb-3">
+      <h2 id="submit-title" class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Submit Exam Now?</h2>
+    </header>
+    <div id="submit-body" class="mb-6">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">You have answered 9 of 10 questions. Once submitted, your base marks and time bonus will be calculated.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-3">
+      <button type="button" onclick="document.getElementById(&#39;submit-exam-modal&#39;).close()" class="px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Return to Exam</button>
+      <button type="button" onclick="document.getElementById(&#39;submit-exam-modal&#39;).close()" class="px-4 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg" data-design-text-token="label-lg">Confirm Submit</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function selectOption(el) {
+      document.querySelectorAll('.opt-card').forEach(c => {
+        c.classList.remove('bg-sage-tint', 'border-2', 'border-deep-forest-green');
+        c.classList.add('bg-warm-parchment', 'border', 'border-warm-stone');
+        const badge = c.querySelector('span:first-child');
+        badge.classList.remove('bg-deep-forest-green', 'text-on-forest');
+        badge.classList.add('bg-pure-white', 'text-charcoal', 'border', 'border-warm-stone');
+      });
+      el.classList.remove('bg-warm-parchment', 'border', 'border-warm-stone');
+      el.classList.add('bg-sage-tint', 'border-2', 'border-deep-forest-green');
+      const badge = el.querySelector('span:first-child');
+      badge.classList.remove('bg-pure-white', 'text-charcoal', 'border', 'border-warm-stone');
+      badge.classList.add('bg-deep-forest-green', 'text-on-forest');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,23 @@
+# BudgetPrep backend — Phase 0 (docs/implementation.md)
+# Pinned after a verified install; regenerate with: pip freeze > requirements.lock.txt
+
+# API
+fastapi>=0.115
+uvicorn[standard]>=0.32      # ASGI server needed to run FastAPI (local + Render)
+
+# PDF extraction (offline ingestion)
+PyMuPDF>=1.25
+
+# Database / auth
+supabase>=2.10
+
+# Embeddings (Gemini, free tier) & Generation (Groq, free tier)
+google-genai>=1.0
+groq>=0.15
+
+# Config
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.3
+httpx>=0.27                  # required by fastapi.testclient.TestClient

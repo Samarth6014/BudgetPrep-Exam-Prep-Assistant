@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Results &amp; Review — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes scoreReveal {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-score { animation: scoreReveal 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 14px 30px -10px rgba(24,60,50,0.12), 0 3px 8px -2px rgba(24,60,50,0.06); }
+    .surface-3d-dark { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 36px -10px rgba(15,36,30,0.45); }
+    .well-3d { box-shadow: inset 0 1px 3px rgba(24,60,50,0.08), 0 4px 12px -4px rgba(24,60,50,0.06); }
+    .tilt-3d { transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2,0,0,1), box-shadow 220ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 4px 12px -2px rgba(24,60,50,0.22); transition: transform 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1), background-color 180ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-score { animation: none !important; }
+      .tilt-3d, .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-warm-parchment text-charcoal font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-deep-forest-green/95 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#dashboard" class="flex items-center gap-2.5 text-pure-white">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high border border-muted-copper/50 text-warm-parchment">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Primary navigation">
+          <a href="#dashboard" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#study" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Study</a>
+          <a href="#exam" aria-current="page" class="px-3.5 py-2 rounded-md bg-dark-surface-container-high text-warm-parchment border border-muted-copper/60 font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-soft-sage" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-warm-parchment" data-design-text-token="label-sm">Aarav Mehta · UPSC CSE</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="w-72 rounded-r-xl bg-deep-forest-green text-warm-parchment border-r border-dark-outline-variant p-6 shadow-2xl backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+      <h2 id="drawer-title" class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="mt-4 flex flex-col gap-2">
+      <a href="#dashboard" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+      <a href="#study" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Study</a>
+      <a href="#exam" class="px-3.5 py-2.5 rounded-md bg-dark-surface-container-high text-warm-parchment font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+    </nav>
+  </dialog>
+
+  <!-- Deep Forest Green Results Header -->
+  <section class="bg-deep-forest-green text-on-forest border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+          <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">2025–26 Full · Agriculture &amp; Banking · 10 MCQs</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-pure-white" data-design-text-token="display-lg">
+          Exam Results &amp; Review
+        </h1>
+      </div>
+      <a href="#new-exam" class="btn-3d inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-muted-copper text-on-copper hover:bg-dark-secondary self-start md:self-auto font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        Take Another Exam
+      </a>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Asymmetrical Bento Summary Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-stretch">
+      <!-- Total Score + Separate Base & Bonus (4 cols) -->
+      <article class="surface-3d-dark tilt-3d lg:col-span-4 rounded-xl bg-deep-forest-green text-on-forest border border-dark-outline-variant p-6 shadow-lg flex flex-col justify-between gap-2">
+        <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">Total Score</span>
+        <div class="animate-score flex items-center gap-2">
+          <span class="font-headline text-headline-lg text-pure-white tabular-nums" data-design-text-token="headline-lg">10.35</span>
+          <span class="font-label text-label-sm text-warm-stone tabular-nums" data-design-text-token="label-sm">/ 15.00 max</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-dark-outline-variant">
+          <span class="font-label text-label-sm text-soft-sage tabular-nums" data-design-text-token="label-sm">Base Marks: 8.00</span>
+          <span class="text-warm-stone">·</span>
+          <span class="font-label text-label-sm text-dark-secondary tabular-nums" data-design-text-token="label-sm">Time Bonus: +2.35</span>
+        </div>
+      </article>
+
+      <!-- Accuracy (3 cols) -->
+      <article class="surface-3d-light tilt-3d lg:col-span-3 rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col justify-between gap-2">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Accuracy</span>
+        <span class="font-headline text-headline-lg text-deep-forest-green tabular-nums" data-design-text-token="headline-lg">80%</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 Correct · 2 Wrong · 0 Unanswered</span>
+      </article>
+
+      <!-- Total Time Taken (2 cols) -->
+      <article class="surface-3d-light tilt-3d lg:col-span-2 rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col justify-between gap-2">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Time Taken</span>
+        <span class="font-headline text-headline-lg text-charcoal tabular-nums" data-design-text-token="headline-lg">09:18</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">of 15:00</span>
+      </article>
+
+      <!-- Window Integrity (3 cols) -->
+      <article class="surface-3d-light tilt-3d lg:col-span-3 rounded-xl bg-sage-tint border border-soft-sage p-6 shadow-sm flex flex-col justify-between gap-2">
+        <span class="font-label text-label-sm text-on-sage-tint" data-design-text-token="label-sm">Termination Status</span>
+        <span class="font-headline text-headline-md text-on-sage-tint" data-design-text-token="headline-md">Completed</span>
+        <span class="font-label text-label-sm text-on-sage-tint" data-design-text-token="label-sm">No tab switches detected</span>
+      </article>
+    </section>
+
+    <!-- Question-by-Question Review List -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Question-by-Question Review</h2>
+
+      <!-- Review Item 1: Correct -->
+      <article class="surface-3d-light rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-4">
+        <header class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Q1 · Correct (+1.00 + 0.35 bonus)</span>
+            <span class="px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">Numerical</span>
+          </div>
+          <button type="button" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+            View source (Para 22, Page 9)
+          </button>
+        </header>
+        <p class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">
+          Under the Union Budget 2025–26, the short-term loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to what amount?
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-md">
+          <div class="well-3d p-3.5 rounded-md bg-sage-tint border border-soft-sage">
+            <span class="font-label text-label-sm text-on-sage-tint block mb-1" data-design-text-token="label-sm">Your Answer (Correct)</span>
+            <span class="font-body text-body-md text-on-sage-tint" data-design-text-token="body-md">B) ₹5 lakh for loans taken through the KCC</span>
+          </div>
+          <div class="well-3d p-3.5 rounded-md bg-warm-parchment border border-warm-stone">
+            <span class="font-label text-label-sm text-copper-deep block mb-1" data-design-text-token="label-sm">Explanation</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Para 22 states the MISS limit is raised from ₹3 lakh to ₹5 lakh for 7.7 crore farmers, fishermen, and dairy farmers.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Review Item 2: Wrong -->
+      <article class="surface-3d-light rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md flex flex-col gap-4">
+        <header class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container border border-light-error/40 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Q2 · Wrong (0.00)</span>
+            <span class="px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm" data-design-text-token="label-sm">Recall</span>
+          </div>
+          <button type="button" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+            View source (Para 12, Page 5)
+          </button>
+        </header>
+        <p class="font-body text-body-lg text-charcoal" data-design-text-token="body-lg">
+          How many districts are targeted under the Prime Minister Dhan-Dhaanya Krishi Yojana announced in Union Budget 2025–26?
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-md">
+          <div class="well-3d p-3.5 rounded-md bg-light-error-container border border-light-error/40">
+            <span class="font-label text-label-sm text-light-on-error-container block mb-1" data-design-text-token="label-sm">Your Answer</span>
+            <span class="font-body text-body-md text-light-on-error-container" data-design-text-token="body-md">A) 50 aspirational districts</span>
+          </div>
+          <div class="well-3d p-3.5 rounded-md bg-sage-tint border border-soft-sage">
+            <span class="font-label text-label-sm text-on-sage-tint block mb-1" data-design-text-token="label-sm">Correct Answer</span>
+            <span class="font-body text-body-md text-on-sage-tint" data-design-text-token="body-md">C) 100 districts with low productivity</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    (function () {
+      if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    })();
+  </script>
+
+
+</body></html>

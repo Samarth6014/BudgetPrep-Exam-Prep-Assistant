@@ -1,0 +1,890 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Year-by-Year Topic Timeline — BudgetPrep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#183C32',
+        'on-forest': '#FFFFFF',
+        'warm-parchment': '#F2EEE4',
+        'on-parchment': '#252D29',
+        'muted-copper': '#B47752',
+        'on-copper': '#151D1A',
+        'copper-deep': '#87512F',
+        'on-copper-deep': '#FFFFFF',
+        'soft-sage': '#A7B5A1',
+        'on-sage': '#131E11',
+        'sage-container': '#283425',
+        'on-sage-container': '#D8E7D1',
+        'sage-tint': '#E7F5DF',
+        'on-sage-tint': '#131E11',
+        'charcoal': '#252D29',
+        'warm-stone': '#D8CDBB',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#183C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2F9EA',
+        'light-on-primary-container': '#002018',
+        'light-secondary': '#87512F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2EEE4',
+        'light-on-background': '#252D29',
+        'light-surface': '#F2EEE4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAE4D6',
+        'light-surface-container': '#E3DCCB',
+        'light-surface-container-high': '#D8CDBB',
+        'light-on-surface': '#252D29',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#58605B',
+        'light-outline-variant': '#D8CDBB',
+        'light-scrim': '#151D1A',
+        'dark-primary': '#A8CFC1',
+        'dark-on-primary': '#002018',
+        'dark-primary-container': '#183C32',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#DF9C74',
+        'dark-on-secondary': '#321200',
+        'dark-secondary-container': '#6B3A1A',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#122620',
+        'dark-on-background': '#F2EEE4',
+        'dark-surface': '#183C32',
+        'dark-surface-container-lowest': '#0F241E',
+        'dark-surface-container-low': '#152E27',
+        'dark-surface-container': '#1D3B32',
+        'dark-surface-container-high': '#25483E',
+        'dark-surface-container-highest': '#2F564A',
+        'dark-on-surface': '#F2EEE4',
+        'dark-on-surface-variant': '#D8CDBB',
+        'dark-outline': '#A7B5A1',
+        'dark-outline-variant': '#42655A',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .timeline-scroll { scrollbar-width: thin; scrollbar-color: #B47752 #EAE4D6; }
+    .timeline-scroll::-webkit-scrollbar { height: 6px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: #EAE4D6; border-radius: 9999px; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: #B47752; border-radius: 9999px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-section { animation: none; }
+    .timeline-card { transition: box-shadow 220ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+    .timeline-card.is-active { box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 22px 38px -10px rgba(15, 36, 30, 0.35), 0 8px 14px -6px rgba(24, 60, 50, 0.14); }
+    .surface-3d-light { box-shadow: inset 0 1px 0 rgba(255,255,255,0.88), 0 14px 30px -10px rgba(24,60,50,0.12), 0 3px 8px -2px rgba(24,60,50,0.06); }
+    .surface-3d-dark { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 36px -10px rgba(15,36,30,0.45); }
+    .well-3d { box-shadow: inset 0 1px 3px rgba(24,60,50,0.08), 0 4px 12px -4px rgba(24,60,50,0.06); }
+    .tilt-3d { transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2,0,0,1), box-shadow 220ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 4px 12px -2px rgba(24,60,50,0.22); transition: transform 150ms cubic-bezier(0.2,0,0,1), box-shadow 150ms cubic-bezier(0.2,0,0,1), background-color 180ms cubic-bezier(0.2,0,0,1); }
+    .btn-3d:active { transform: translateY(1px); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section { animation: none !important; }
+      .timeline-card, .timeline-card.is-active, .tilt-3d, .btn-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-warm-parchment text-charcoal font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header (Identical to Sibling Study Screens) -->
+  <header class="sticky top-0 z-30 bg-deep-forest-green/95 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#dashboard" class="flex items-center gap-2.5 text-pure-white">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high border border-muted-copper/50 text-warm-parchment">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-xs" aria-label="Primary navigation">
+          <a href="#dashboard" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#study" aria-current="page" class="px-3.5 py-2 rounded-md bg-dark-surface-container-high text-warm-parchment border border-muted-copper/60 font-label text-label-lg" data-design-text-token="label-lg">Study</a>
+          <a href="#exam" class="px-3.5 py-2 rounded-md text-warm-stone hover:text-pure-white hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Timed Exam</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-soft-sage" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-warm-parchment" data-design-text-token="label-sm">Aarav Mehta · UPSC CSE</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-title" class="w-72 rounded-r-xl bg-deep-forest-green text-warm-parchment border-r border-dark-outline-variant p-6 shadow-2xl backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-4 border-b border-dark-outline-variant">
+      <h2 id="drawer-title" class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">BudgetPrep</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-warm-parchment border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="mt-4 flex flex-col gap-2">
+      <a href="#dashboard" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+      <a href="#study" class="px-3.5 py-2.5 rounded-md bg-dark-surface-container-high text-warm-parchment font-label text-label-lg" data-design-text-token="label-lg">Study</a>
+      <a href="#exam" class="px-3.5 py-2.5 rounded-md text-warm-stone font-label text-label-lg" data-design-text-token="label-lg">Timed Exam</a>
+    </nav>
+  </dialog>
+
+  <!-- Deep Forest Green Editorial Context Banner -->
+  <section class="bg-deep-forest-green text-on-forest relative overflow-hidden border-b border-dark-outline-variant">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-dark-surface-container-highest/50 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/6 w-72 h-72 rounded-full bg-muted-copper/15 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl relative z-10 flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="#back-to-topics" class="btn-3d inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-dark-surface-container text-warm-parchment border border-dark-outline-variant hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          Back to Topics
+        </a>
+
+        <!-- State Preview Switcher (Live / Loading / Insufficient Evidence) -->
+        <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-dark-surface-container border border-dark-outline-variant" role="tablist" aria-label="Timeline view state">
+          <button type="button" role="tab" aria-selected="true" onclick="setTimelineState(&#39;live&#39;, this)" class="state-tab px-3 py-1.5 rounded-sm bg-muted-copper text-on-copper font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Live Timeline</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTimelineState(&#39;loading&#39;, this)" class="state-tab px-3 py-1.5 rounded-sm text-warm-stone hover:text-pure-white font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Loading State</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTimelineState(&#39;insufficient&#39;, this)" class="state-tab px-3 py-1.5 rounded-sm text-warm-stone hover:text-pure-white font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Insufficient Evidence</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+        <div class="lg:col-span-8 flex flex-col gap-2">
+          <div class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-muted-copper" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-warm-stone" data-design-text-token="label-sm">Across 10 Budget Years</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+            Agriculture
+          </h1>
+          <p class="font-body text-body-lg text-warm-stone text-pretty max-w-2xl" data-design-text-token="body-lg">
+            Explore how this topic has evolved across India&#39;s Budget announcements.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-warm-parchment tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm text-soft-sage" aria-hidden="true">verified</span>
+            9 Covered Years · 1 Missing
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-warm-stone tabular-nums" data-design-text-token="label-sm">
+            2016–17 → 2025–26
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- LIVE TIMELINE + AI INSIGHTS VIEW -->
+    <div id="view-live" class="flex flex-col gap-gutter-xl">
+
+      <!-- Timeline Controls & Quick Year Jump -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">10-Year Chronological Archive</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Scroll horizontally or use the step controls to inspect each Budget speech.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="active-year-label" class="px-3 py-1.5 rounded-full bg-pure-white border border-warm-stone font-label text-label-sm text-deep-forest-green tabular-nums" data-design-text-token="label-sm">Focused: 2025–26</span>
+            <button type="button" onclick="stepTimeline(-1)" aria-label="Previous budget year" class="btn-3d inline-flex items-center justify-center w-10 h-10 rounded-md bg-pure-white text-charcoal border border-warm-stone hover:border-muted-copper transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" onclick="stepTimeline(1)" aria-label="Next budget year" class="btn-3d inline-flex items-center justify-center w-10 h-10 rounded-md bg-deep-forest-green text-on-forest border border-deep-forest-green hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contained Horizontal Scrollable Timeline (10 Frosted-Glass Bento Columns) -->
+        <div id="timeline-track" class="timeline-scroll w-full overflow-x-auto snap-x snap-mandatory pb-4 pt-2 flex items-stretch gap-gutter-md" tabindex="0" aria-label="Year-by-year timeline from 2016–17 to 2025–26">
+          <!-- 2016–17 -->
+          <article id="col-2016-17" data-year="2016–17" onclick="focusYear(&#39;2016–17&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2016–17</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Committed to doubling farmers&#39; income by 2022 via Pradhan Mantri Krishi Sinchayee Yojana, e-NAM unified market, and PM Fasal Bima Yojana.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 18</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 6</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2016-17&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2017–18 -->
+          <article id="col-2017-18" data-year="2017–18" onclick="focusYear(&#39;2017–18&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2017–18</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Agricultural credit target raised to ₹10 lakh crore with 60-day interest waiver for Kharif and Rabi loans, plus Soil Health Card mini-labs in KVKs.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 24</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 8</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2017-18&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2018–19 -->
+          <article id="col-2018-19" data-year="2018–19" onclick="focusYear(&#39;2018–19&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2018–19</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Fixed Minimum Support Price (MSP) for all unannounced Kharif crops at 1.5 times production cost and launched Operation Greens for TOP crops.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 16</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 5</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2018-19&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2019–20 -->
+          <article id="col-2019-20" data-year="2019–20" onclick="focusYear(&#39;2019–20&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2019–20</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Promoted Zero Budget Farming (&#34;Back to Basics&#34;) and announced formation of 10,000 new Farmer Producer Organizations (FPOs) over five years.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 48</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 14</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2019-20&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2020–21 -->
+          <article id="col-2020-21" data-year="2020–21" onclick="focusYear(&#39;2020–21&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2020–21</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Unveiled a 16-Point Action Plan for agriculture including PM-KUSUM solar pumps, Kisan Rail perishable cold chains, and Krishi UDAN.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 27</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 7</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2020-21&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2021–22 (Missing Coverage State) -->
+          <article id="col-2021-22" data-year="2021–22" onclick="focusYear(&#39;2021–22&#39;)" class="timeline-card w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-light-surface-container-low border border-warm-stone p-5 flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface-variant tabular-nums" data-design-text-token="headline-md">2021–22</h3>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Full Speech</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-high text-charcoal font-label text-label-sm" data-design-text-token="label-sm">Not covered this year</span>
+              </header>
+              <div class="well-3d rounded-lg bg-warm-parchment border border-warm-stone p-4 flex flex-col gap-2">
+                <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">info</span>
+                <p class="font-label text-label-lg text-charcoal" data-design-text-token="label-lg">Not covered this year</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Insufficient standalone policy evidence in the printed speech for this topic; no summary or citation is generated.
+                </p>
+              </div>
+            </div>
+            <footer class="pt-3 border-t border-warm-stone">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">No verified citation available</span>
+            </footer>
+          </article>
+
+          <!-- 2022–23 -->
+          <article id="col-2022-23" data-year="2022–23" onclick="focusYear(&#39;2022–23&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2022–23</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Introduced Kisan Drones for crop assessment and spraying, chemical-free natural farming along a 5-km Ganga corridor, and NABARD agri-tech fund.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 31</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 8</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2022-23&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2023–24 -->
+          <article id="col-2023-24" data-year="2023–24" onclick="focusYear(&#39;2023–24&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2023–24</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Launched Digital Public Infrastructure for Agriculture, Agriculture Accelerator Fund for rural startups, and Shree Anna (Millets) global hub.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 19</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 6</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2023-24&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2024–25 -->
+          <article id="col-2024-25" data-year="2024–25" onclick="focusYear(&#39;2024–25&#39;)" class="timeline-card surface-3d-light tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-5 shadow-md flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-warm-stone">
+                <div>
+                  <h3 class="font-headline text-headline-md text-charcoal tabular-nums" data-design-text-token="headline-md">2024–25</h3>
+                  <span class="font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-charcoal text-pretty" data-design-text-token="body-md">
+                Released 109 high-yielding climate-resilient crop varieties, initiated 1 crore farmers into natural farming, and expanded Digital Crop Survey to 400 districts.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-warm-stone">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 14</span>
+                <span class="px-2.5 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 4</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2024-25&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2025–26 (Active / Elevated Year) -->
+          <article id="col-2025-26" data-year="2025–26" onclick="focusYear(&#39;2025–26&#39;)" class="timeline-card is-active surface-3d-dark tilt-3d w-72 sm:w-80 shrink-0 snap-start rounded-xl bg-deep-forest-green text-on-forest border-2 border-muted-copper p-5 shadow-xl flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2 pb-3 border-b border-dark-outline-variant">
+                <div>
+                  <h3 class="font-headline text-headline-md text-pure-white tabular-nums" data-design-text-token="headline-md">2025–26</h3>
+                  <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">Full · Part A</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+                  Source-verified
+                </span>
+              </header>
+              <p class="font-body text-body-md text-warm-parchment text-pretty" data-design-text-token="body-md">
+                Enhanced KCC loan limit from ₹3 lakh to ₹5 lakh for 7.7 crore farmers, launched PM Dhan-Dhaanya Krishi Yojana across 100 districts, and Pulses Mission.
+              </p>
+            </div>
+            <footer class="flex flex-col gap-3 pt-3 border-t border-dark-outline-variant">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-dark-surface-container-high text-warm-parchment border border-dark-outline-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Para 22</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-surface-container-high text-warm-parchment border border-dark-outline-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Page 9</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); openSourceModal(&#39;2025-26&#39;)" class="btn-3d w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-muted-copper text-on-copper hover:bg-dark-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                View source
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- AI Comparative Insights: "How the topic evolved" -->
+      <section class="reveal-section flex flex-col gap-gutter-lg pt-4 border-t border-warm-stone">
+        <header class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span class="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-pure-white border border-warm-stone font-label text-label-sm text-copper-deep" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
+              AI Comparative Insights
+            </span>
+            <h2 class="font-headline text-headline-lg text-charcoal" data-design-text-token="headline-lg">How the topic evolved</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl" data-design-text-token="body-md">
+              Observations grounded strictly in printed Budget speeches, distinguishing structural policy shifts from changes in framing. Click any year range to jump to the timeline.
+            </p>
+          </div>
+        </header>
+
+        <!-- Asymmetrical Bento Insights Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Primary Evolution Insight (7 cols) -->
+          <article class="surface-3d-light tilt-3d lg:col-span-7 rounded-xl bg-pure-white/85 backdrop-blur-md border border-warm-stone p-6 shadow-md flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Policy Shift</span>
+                <button type="button" onclick="jumpToComparison(&#39;2022–23&#39;, &#39;2025–26&#39;)" class="btn-3d inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high font-label text-label-sm tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">
+                  2022–23 → 2025–26
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+              <h3 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">From Drone Trials to Targeted District Credit</h3>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Between 2022–23 and 2025–26, Budget policy moved from pilot technology adoption (Kisan Drones in Para 31) and Digital Public Infrastructure (2023–24, Para 19) to direct credit expansion—raising the KCC subvention limit from ₹3 lakh to ₹5 lakh (Para 22) and targeting 100 low-productivity districts.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-warm-stone flex flex-wrap items-center gap-3">
+              <button type="button" onclick="focusYear(&#39;2022–23&#39;)" class="font-label text-label-sm text-copper-deep hover:underline tabular-nums" data-design-text-token="label-sm">Inspect 2022–23 (Para 31)</button>
+              <span class="text-warm-stone" aria-hidden="true">·</span>
+              <button type="button" onclick="focusYear(&#39;2025–26&#39;)" class="font-label text-label-sm text-deep-forest-green hover:underline tabular-nums" data-design-text-token="label-sm">Inspect 2025–26 (Para 22)</button>
+            </footer>
+          </article>
+
+          <!-- Secondary Insights Stack (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <article class="surface-3d-light tilt-3d rounded-xl bg-pure-white border border-warm-stone p-5 shadow-md flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-muted-copper font-label text-label-sm" data-design-text-token="label-sm">Framing &amp; Emphasis</span>
+                <button type="button" onclick="jumpToComparison(&#39;2016–17&#39;, &#39;2019–20&#39;)" class="btn-3d inline-flex items-center gap-1 px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-sm tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">
+                  2016–17 → 2019–20
+                </button>
+              </div>
+              <h3 class="font-headline text-title-lg text-charcoal" data-design-text-token="title-lg">Income Doubling Rhetoric to Ecological Framing</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                While 2016–17 framed agriculture around income targets and insurance (Para 18), 2019–20 shifted emphasis toward &#34;Back to Basics&#34; Zero Budget Farming and collective FPO scale (Para 48).
+              </p>
+            </article>
+
+            <article class="surface-3d-dark tilt-3d rounded-xl bg-deep-forest-green text-on-forest border border-dark-outline-variant p-5 shadow-md flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">Policy Shift</span>
+                <button type="button" onclick="jumpToComparison(&#39;2020–21&#39;, &#39;2024–25&#39;)" class="btn-3d inline-flex items-center gap-1 px-3 py-1 rounded-full bg-dark-surface-container-high text-warm-parchment border border-muted-copper/60 hover:border-muted-copper font-label text-label-sm tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">
+                  2020–21 → 2024–25
+                </button>
+              </div>
+              <h3 class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">Cold-Chain Logistics to Climate Resilience</h3>
+              <p class="font-body text-body-md text-warm-stone text-pretty" data-design-text-token="body-md">
+                2020–21 prioritized transport infrastructure (Kisan Rail, Para 27), whereas 2024–25 introduced 109 climate-resilient crop varieties and 400-district digital surveys (Para 14).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LOADING STATE PREVIEW -->
+    <section id="view-loading" class="hidden flex-col gap-gutter-lg" aria-live="polite">
+      <div class="surface-3d-light rounded-xl bg-pure-white/80 backdrop-blur-md border border-warm-stone p-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-parchment border border-warm-stone text-copper-deep">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hourglass_top</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-title-lg text-charcoal" data-design-text-token="title-lg">Aligning 10-year speech citations…</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fetching verified paragraphs and page indices from 2016–17 to 2025–26.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="surface-3d-light rounded-xl bg-pure-white/70 border border-warm-stone p-5 h-56 flex flex-col justify-between">
+          <div class="h-6 w-24 rounded-md bg-light-surface-container-low"></div>
+          <div class="flex flex-col gap-2">
+            <div class="h-4 w-full rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-5/6 rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-2/3 rounded-sm bg-light-surface-container-low"></div>
+          </div>
+          <div class="h-9 w-full rounded-md bg-light-surface-container-low"></div>
+        </div>
+        <div class="surface-3d-light rounded-xl bg-pure-white/70 border border-warm-stone p-5 h-56 flex flex-col justify-between">
+          <div class="h-6 w-24 rounded-md bg-light-surface-container-low"></div>
+          <div class="flex flex-col gap-2">
+            <div class="h-4 w-full rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-4/5 rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-3/4 rounded-sm bg-light-surface-container-low"></div>
+          </div>
+          <div class="h-9 w-full rounded-md bg-light-surface-container-low"></div>
+        </div>
+        <div class="surface-3d-light rounded-xl bg-pure-white/70 border border-warm-stone p-5 h-56 flex flex-col justify-between">
+          <div class="h-6 w-24 rounded-md bg-light-surface-container-low"></div>
+          <div class="flex flex-col gap-2">
+            <div class="h-4 w-full rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-5/6 rounded-sm bg-light-surface-container-low"></div>
+            <div class="h-4 w-1/2 rounded-sm bg-light-surface-container-low"></div>
+          </div>
+          <div class="h-9 w-full rounded-md bg-light-surface-container-low"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSUFFICIENT EVIDENCE STATE PREVIEW -->
+    <section id="view-insufficient" class="hidden flex-col gap-gutter-lg">
+      <article class="surface-3d-light rounded-xl bg-sage-tint border border-soft-sage p-6 md:p-8 flex flex-col gap-4 max-w-3xl">
+        <div class="flex items-start gap-4">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-pure-white border border-soft-sage text-deep-forest-green shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+          </span>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-deep-forest-green uppercase tracking-wider" data-design-text-token="label-sm">How the topic evolved · Insufficient Evidence</span>
+            <h2 class="font-headline text-headline-md text-on-sage-tint" data-design-text-token="headline-md">Comparative insights cannot be established for this topic</h2>
+            <p class="font-body text-body-lg text-on-sage-tint text-pretty" data-design-text-token="body-lg">
+              Fewer than two Budget speeches in the 2016–17 to 2025–26 archive contain verifiable standalone paragraphs on this domain. BudgetPrep does not extrapolate or invent cross-year comparisons without primary-source citations.
+            </p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-soft-sage flex flex-wrap items-center justify-between gap-3">
+          <span class="font-label text-label-sm text-on-sage-tint" data-design-text-token="label-sm">Return to Topics to select another domain</span>
+          <button type="button" onclick="setTimelineState(&#39;live&#39;, document.querySelector(&#39;.state-tab&#39;))" class="btn-3d px-4 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg" data-design-text-token="label-lg">Restore Live Timeline</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Reused BudgetPrep Source Viewer Modal (Matches SourceViewer.html) -->
+  <dialog id="source-viewer-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="source-viewer-title" aria-describedby="source-viewer-quote" class="surface-3d-light w-full max-w-3xl rounded-xl bg-pure-white/95 backdrop-blur-xl text-charcoal border border-warm-stone p-6 md:p-8 shadow-2xl backdrop:bg-light-scrim/70">
+    <div class="flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-4 pb-4 border-b border-warm-stone">
+        <div class="flex flex-col gap-2">
+          <span id="sv-speech-badge" class="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-deep-forest-green text-on-forest font-label text-label-sm" data-design-text-token="label-sm">
+            2025–26 · Full · Part A · Enhanced Credit through KCC
+          </span>
+          <h2 id="source-viewer-title" class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">
+            Official Budget Speech Source
+          </h2>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;source-viewer-dialog&#39;).close()" aria-label="Close source viewer" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="sv-para-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          Para 22
+        </span>
+        <span id="sv-page-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          Page 9
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+          Verbatim Official Text
+        </span>
+      </div>
+
+      <div id="source-viewer-quote" class="well-3d rounded-lg bg-warm-parchment border-l-4 border-muted-copper p-5 md:p-6 flex flex-col gap-3">
+        <span class="font-label text-label-sm text-copper-deep uppercase tracking-wider" data-design-text-token="label-sm">Printed Speech Excerpt</span>
+        <blockquote id="sv-quote-text" class="font-body text-body-lg text-charcoal text-pretty leading-relaxed" data-design-text-token="body-lg">
+          &#34;Kisan Credit Cards (KCC) facilitate short term loans for 7.7 crore farmers, fishermen, and dairy farmers. The loan limit under the Modified Interest Subvention Scheme will be enhanced from ₹3 lakh to 5 lakh for loans taken through the KCC.&#34;
+        </blockquote>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-warm-stone">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Source: Ministry of Finance · indiabudget.gov.in</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;source-viewer-dialog&#39;).close()" class="btn-3d px-4 py-2.5 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            Back to Timeline
+          </button>
+          <a id="sv-pdf-link" href="https://www.indiabudget.gov.in" target="_blank" rel="noopener noreferrer" class="btn-3d inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-deep-forest-green text-on-forest hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+            <span id="sv-pdf-label" class="font-label text-label-lg" data-design-text-token="label-lg">Open Official PDF (Page 9)</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    const YEARS = ['2016–17','2017–18','2018–19','2019–20','2020–21','2021–22','2022–23','2023–24','2024–25','2025–26'];
+    let activeYearIndex = 9;
+
+    const SOURCES = {
+      '2016-17': {
+        badge: '2016–17 · Full · Part A · Doubling Farmers Income',
+        para: 'Para 18',
+        page: 'Page 6',
+        quote: '"We are grateful to our farmers for being the backbone of the country\'s food security. We need to think beyond food security and give back to our farmers a sense of income security. Government will reorient its interventions in the farm and non-farm sectors to double the income of the farmers by 2022."'
+      },
+      '2017-18': {
+        badge: '2017–18 · Full · Part A · Agricultural Credit & Soil Health',
+        para: 'Para 24',
+        page: 'Page 8',
+        quote: '"The target for agricultural credit in 2017-18 has been fixed at a record level of ₹10 lakh crore. Farmers will also benefit from the 60 days\' interest waiver announced by the Hon\'ble Prime Minister for Kharif and Rabi loans."'
+      },
+      '2018-19': {
+        badge: '2018–19 · Full · Part A · MSP & Operation Greens',
+        para: 'Para 16',
+        page: 'Page 5',
+        quote: '"I am happy to announce that Government has decided to keep MSP for all the unannounced crops of Kharif at least at one and half times of their production cost. I also propose to launch Operation Greens with an outlay of ₹500 crore."'
+      },
+      '2019-20': {
+        badge: '2019–20 · Full · Part A · Zero Budget Farming & FPOs',
+        para: 'Para 48',
+        page: 'Page 14',
+        quote: '"We need to replicate this innovative model through which in a few states farmers are already being trained in this practice. Steps such as this can help in doubling our farmers\' income in time for our 75th year of Independence."'
+      },
+      '2020-21': {
+        badge: '2020–21 · Full · Part A · 16-Point Action Plan',
+        para: 'Para 27',
+        page: 'Page 7',
+        quote: '"To build a seamless national cold supply chain for perishables, inclusive of milk, meat and fish, the Indian Railways will set up a Kisan Rail through PPP arrangements."'
+      },
+      '2022-23': {
+        badge: '2022–23 · Full · Part A · Kisan Drones & Natural Farming',
+        para: 'Para 31',
+        page: 'Page 8',
+        quote: '"Use of Kisan Drones will be promoted for crop assessment, digitization of land records, spraying of insecticides, and nutrients. Chemical-free Natural Farming will be promoted throughout the country, with a focus on farmers\' lands in 5-km wide corridors along river Ganga."'
+      },
+      '2023-24': {
+        badge: '2023–24 · Full · Part A · Digital Public Infrastructure',
+        para: 'Para 19',
+        page: 'Page 6',
+        quote: '"Digital public infrastructure for agriculture will be built as an open source, open standard and inter operable public good. This will enable inclusive, farmer-centric solutions through relevant information services for crop planning and health."'
+      },
+      '2024-25': {
+        badge: '2024–25 · Full · Part A · Climate-Resilient Varieties',
+        para: 'Para 14',
+        page: 'Page 4',
+        quote: '"New 109 high-yielding and climate-resilient varieties of 32 field and horticulture crops will be released for cultivation by farmers. In the next two years, 1 crore farmers across the country will be initiated into natural farming supported by certification and branding."'
+      },
+      '2025-26': {
+        badge: '2025–26 · Full · Part A · Enhanced Credit through KCC',
+        para: 'Para 22',
+        page: 'Page 9',
+        quote: '"Kisan Credit Cards (KCC) facilitate short term loans for 7.7 crore farmers, fishermen, and dairy farmers. The loan limit under the Modified Interest Subvention Scheme will be enhanced from ₹3 lakh to 5 lakh for loans taken through the KCC."'
+      }
+    };
+
+    function focusYear(year) {
+      const idx = YEARS.indexOf(year);
+      if (idx === -1) return;
+      activeYearIndex = idx;
+      document.getElementById('active-year-label').textContent = 'Focused: ' + year;
+
+      document.querySelectorAll('.timeline-card').forEach((card) => {
+        const isTarget = card.dataset.year === year;
+        card.classList.toggle('is-active', isTarget);
+        if (isTarget) {
+          card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    function stepTimeline(delta) {
+      const next = Math.max(0, Math.min(YEARS.length - 1, activeYearIndex + delta));
+      focusYear(YEARS[next]);
+    }
+
+    function jumpToComparison(startYear, endYear) {
+      focusYear(endYear);
+    }
+
+    function openSourceModal(key) {
+      const item = SOURCES[key];
+      if (!item) return;
+      document.getElementById('sv-speech-badge').textContent = item.badge;
+      document.getElementById('sv-para-badge').textContent = item.para;
+      document.getElementById('sv-page-badge').textContent = item.page;
+      document.getElementById('sv-quote-text').textContent = item.quote;
+      document.getElementById('sv-pdf-label').textContent = 'Open Official PDF (' + item.page + ')';
+      document.getElementById('source-viewer-dialog').showModal();
+    }
+
+    function setTimelineState(state, btn) {
+      document.querySelectorAll('.state-tab').forEach((tab) => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.classList.remove('bg-muted-copper', 'text-on-copper');
+        tab.classList.add('text-warm-stone');
+      });
+      if (btn) {
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('bg-muted-copper', 'text-on-copper');
+        btn.classList.remove('text-warm-stone');
+      }
+
+      document.getElementById('view-live').classList.toggle('hidden', state !== 'live');
+      document.getElementById('view-loading').classList.toggle('hidden', state !== 'loading');
+      document.getElementById('view-insufficient').classList.toggle('hidden', state !== 'insufficient');
+      if (state === 'loading') document.getElementById('view-loading').classList.add('flex');
+      if (state === 'insufficient') document.getElementById('view-insufficient').classList.add('flex');
+    }
+
+    (function () {
+      if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,285 @@
+BUDGETPREP - EXAM PREP ASSISTANT
+PROBLEM STATEMENT (Version 7, 8 December 2026)
+Domain: EdTech / Competitive Exam Preparation
+Status: Proposed system, not yet implemented
+
+
+OVERVIEW
+BudgetPrep is a complete, responsive web application that helps UPSC, Banking, SSC
+and other competitive-exam aspirants study India's Union Budget from the official
+Budget speeches. A student picks a Budget year, the Interim or Full speech where a
+year has two, and a topic available in that speech. Using a retrieval-augmented
+generation (RAG) pipeline, the app retrieves the relevant paragraphs and produces a
+concise topic summary and exactly five multiple-choice questions, each linked to its
+original source paragraph. Students then take timed examinations with anti-cheating
+rules, see detailed results, and track their progress on a personal dashboard with
+streaks, badges and levels.
+
+The problem it solves:
+- Speeches are long: 22 to 77 pages and 97 to 191 numbered paragraphs each in the
+  12 speeches measured so far (1,853 paragraphs, about 117,000 words in total).
+- The same subject sits under different headings every year, so a topic cannot be
+  followed across years from the contents page.
+- Two Budget years (2019-20 and 2024-25) have both an interim and a full speech,
+  which are easy to confuse.
+- Coaching notes and news summaries cannot be traced to the source paragraph.
+- General AI chatbots can mix up years, invent figures and rarely cite sources.
+- Practice platforms rarely tie each question to the official text, and rarely
+  combine exam-like timing, analytics and motivation with verified content.
+
+
+USERS
+- UPSC aspirants
+- Banking examination aspirants
+- SSC aspirants
+- Students preparing for other government competitive examinations
+- Learners who want to understand the Union Budget from the primary source
+
+
+DATA (the only source)
+- Dataset location: BudgetPrep/data/
+    data/raw/        the 13 official English speech PDFs (SHA-256 hashes in manifest.json)
+    data/processed/  cleaned, paragraph-level chunks of every speech
+- Scope: every Union Budget speech from 2016-17 to 2026-27, including the interim
+  speeches of 2019-20 and 2024-25 (13 speeches). 12 are in the dataset and measured;
+  the 2026-27 speech is pending.
+- The app and all scripts read speeches ONLY from BudgetPrep/data/. They never fetch
+  from the website when answering.
+- The official URLs (https://www.indiabudget.gov.in/) are kept only as metadata: to
+  re-download a missing file and to link each citation to the official PDF.
+- Each paragraph is stored with its Budget year, speech (interim/full), printed
+  paragraph number, page number and official PDF reference.
+- Nothing outside BudgetPrep/data/ is used as a source of facts.
+- User data (accounts, exam attempts, scores, streaks, badges) is stored separately
+  in Supabase and is never used as a source of Budget facts.
+
+
+MUST DO
+
+A. Study and RAG
+1. Let the user select a Budget year, then Interim or Full where the year has two
+   speeches, then a topic available for that specific speech.
+2. Implement a complete RAG pipeline: Gemini embeddings, semantic retrieval filtered
+   to the selected speech, and Gemini structured JSON generation.
+3. Generate a concise topic-wise summary in which every point shows its original
+   source paragraph, paragraph number, page number and official PDF reference.
+4. Generate exactly 5 MCQs when sufficient evidence exists, each with four options,
+   one correct answer, an explanation and a source citation.
+5. Validate every generated question, answer, numerical value, citation and option
+   in the backend before it is displayed.
+6. Store every validated MCQ in a per-speech, per-topic question bank so exams can
+   draw from verified questions only.
+
+B. Examination module
+7. Configurable question sets: the user chooses speech(es)/topics and the number of
+   questions (for example 5, 10, 15 or 20), drawn from the validated question bank.
+8. A fixed total examination duration with an automatic countdown timer.
+9. Question-specific time allocations based on complexity and expected solving
+   effort (for example: direct recall < conceptual < numerical), scaled so that the
+   allocations add up exactly to the fixed total duration.
+10. Scoring:
+    - 1 base mark for each correct answer; 0 for an incorrect or unanswered one.
+    - A time bonus for correct answers only, larger when the question is answered
+      well within its allocated time (for example: bonus = 0.5 x unused share of the
+      question's allocated time). Incorrect answers never earn a bonus.
+    - Base marks and bonus are shown separately so the score stays transparent.
+11. Anti-cheating rule: if the user switches browser tabs, minimises or leaves the
+    exam window, the test ends immediately, recorded answers are submitted
+    automatically and the final result is shown.
+12. Before every exam, show clear warnings explaining the tab-switch termination
+    rule, the timer, the marking scheme and the submission conditions; the exam
+    starts only after the user accepts them.
+13. Save each answer to the server as it is given, so an auto-submitted or
+    interrupted exam still records everything answered before it ended.
+14. Results: total score (base + bonus), accuracy, correct / wrong / unanswered
+    counts, time taken, explanation and source paragraph for every question.
+
+C. Dashboard and motivation
+15. Student dashboard with performance graphs, topic-wise strengths and weaknesses,
+    improvement tracking over time, examination history, achievement levels and
+    progress milestones.
+16. Daily learning streaks with consecutive-day tracking, badges, levels reached and
+    motivational progress indicators.
+
+D. Accounts and reliability
+17. Secure sign-up and login; each user sees only their own data.
+18. Clear loading states, error messages and insufficient-evidence messages.
+19. Comprehensive testing of the pipeline, validation, exam rules, scoring and UI.
+
+
+MUST NOT DO
+1. Hallucinate, or use the AI model's general or external knowledge to create or
+   complete facts, questions, answers or explanations.
+2. Invent schemes, figures, dates, announcements, quotations or paragraph references.
+3. Mix content from different Budget years, or from the interim and full speech of
+   the same year, within one summary or question.
+4. Create weak or unsupported questions just to reach five or to fill an exam.
+5. Answer unsupported or off-topic questions; these are refused with a clear message.
+6. Correct or reword the official text when showing it as a source.
+7. Show any question in an exam that has not passed backend validation.
+8. Expose API keys in the frontend or the repository, or let one user read
+   another user's data.
+
+
+GUARDRAILS
+Content
+- Retrieval before generation: the model sees only retrieved paragraphs from the
+  selected speech.
+- Speech filter enforced in the database query, so another speech's text cannot be
+  retrieved or cited.
+- Evidence check: if too few relevant paragraphs are found, the app returns
+  "insufficient source material" without calling the AI model.
+- Backend validation: every cited paragraph must be one that was retrieved; the
+  correct answer and every number must appear in the cited paragraph; four distinct
+  options and one correct answer; ambiguous, duplicate, "all/none of the above" and
+  negative questions are rejected; failed items are dropped, never repaired by guessing.
+- Year and topic come only from fixed lists; off-topic input is refused.
+- Text inside retrieved paragraphs is treated as data, never as instructions.
+
+Examination
+- Timer, time allocations and scoring are calculated on the server, not trusted
+  from the browser.
+- Tab switching is detected with the browser's Page Visibility and window-focus
+  events; the server marks the attempt as terminated and scores what was recorded.
+- Limitation stated honestly: a web page cannot detect a second device or someone
+  helping in the room; the rule covers leaving the exam window only.
+
+Security
+- Authentication with Supabase Auth; Row Level Security so each user can read and
+  write only their own records.
+- API keys and database credentials only in environment variables on the server.
+
+
+UI
+Style
+- Premium Glassmorphism + Bento UI: translucent frosted-glass cards, subtle
+  background blur, clean spacing, elegant typography and modular bento-grid
+  dashboard layouts.
+- Fully responsive (phone, tablet, laptop) with intuitive navigation and polished
+  interactions; readable contrast on glass surfaces.
+
+Pages
+1. Login / sign-up
+2. Dashboard (bento grid: streak, level, recent scores, strengths and weaknesses,
+   graphs, milestones)
+3. Budget selection (year, then Interim or Full where applicable)
+4. Topic selection (only topics available for that speech)
+5. Summary (each point with "View source")
+6. Exam setup and rules (question count, duration, warnings to accept)
+7. Examination (one question at a time, overall timer, per-question time bar)
+8. Results (score breakdown, accuracy, counts, time, explanations, sources)
+9. Analytics (performance trends, topic-wise accuracy, exam history)
+10. Source viewer (original paragraph, paragraph number, page, link to official PDF)
+
+
+TECH CONSTRAINTS
+- Frontend: React + Vite + Tailwind CSS
+- Backend: Python + FastAPI
+- Database and vector search: Supabase PostgreSQL with pgvector
+- Authentication: Supabase Auth with Row Level Security
+- AI: Gemini embeddings for retrieval; Gemini structured JSON output for generation
+- PDF extraction: PyMuPDF
+- Deployment: frontend on Vercel, backend on Render, database on Supabase
+- Optimised for free-tier hosting and limited local hardware (no local AI models)
+- Environment-based API keys; nothing secret in code or GitHub
+- Complete, presentation-ready GitHub project, pushed once the whole structure is
+  finished
+
+
+PHASES
+Phase 1  Setup
+         Project structure, Python environment, local Git, configuration files,
+         Supabase and Gemini accounts.
+
+Phase 2  Data collection
+         Collect the 13 official speech PDFs into BudgetPrep/data/raw/; record year,
+         type, source URL, SHA-256 hash and date. (12 obtained; 2026-27 pending.)
+
+Phase 3  Data cleaning
+         Page-by-page extraction with PyMuPDF; remove page numbers, headers and
+         footers; fix the backtick rupee sign, ligatures and line-end hyphens; flag
+         garbled Hindi/Tamil verses; keep original text alongside cleaned text.
+
+Phase 4  Chunking
+         One chunk per printed paragraph using the speech's own numbering (handling
+         unnumbered first paragraphs, the skipped paragraph in 2020-21 and
+         sub-numbered paragraphs); attach year, speech, part, heading, paragraph
+         number and page; quality report and manual spot-checks.
+
+Phase 5  Embedding
+         Convert every chunk into a vector with Gemini embeddings; store with text
+         and metadata in Supabase pgvector.
+
+Phase 6  Retrieval
+         Speech-filtered semantic search; similarity threshold and evidence check;
+         topic availability per speech; measure Precision@5, Recall@5 and MRR.
+
+Phase 7  Generation and validation
+         Summaries and 5 MCQs as structured JSON from retrieved paragraphs only;
+         backend validation; refusals; validated question bank.
+
+Phase 8  Authentication and user data
+         Supabase Auth, user tables, Row Level Security.
+
+Phase 9  Examination module
+         Configurable question sets, fixed duration, per-question time allocation,
+         countdown timer, scoring with time bonus, tab-switch termination and
+         auto-submit, pre-exam warnings, results.
+
+Phase 10 Dashboard and gamification
+         Performance graphs, strengths and weaknesses, history, streaks, badges,
+         levels and milestones.
+
+Phase 11 Frontend polish
+         Glassmorphism + Bento design system across all pages; responsive layouts;
+         loading, error and insufficient-evidence states.
+
+Phase 12 Testing and evaluation
+         Unit, integration and end-to-end tests; retrieval, MCQ correctness and
+         citation accuracy measured; exam rules and scoring verified; actual results
+         recorded, including failures.
+
+Phase 13 Deployment and demo
+         Vercel + Render + Supabase deployment; demo script and viva preparation;
+         single push of the complete project to GitHub.
+
+
+NEW FEATURES (SUGGESTED - accept or drop)
+These build on BudgetPrep's core strength, verified answers from the official
+speech, and each fits a mini-project. Not yet part of the agreed scope.
+
+1. Evidence highlight
+   In results and the source viewer, highlight the exact sentence in the source
+   paragraph that proves the correct answer (taken from the validation match).
+   Students see why the answer is right, not just that it is right.
+
+2. "Source-verified" badge
+   Every question shows which checks it passed (citation found, answer found,
+   numbers matched). Makes the anti-hallucination design visible in the demo.
+
+3. Year-wise topic timeline
+   Pick a topic and see each year's cited summary in separate columns, side by side
+   (for example Infrastructure 2016-17 to 2026-27). Each column comes only from its
+   own speech, so years are never mixed; the student does the comparing.
+
+4. Budget numbers flashcards
+   Figures (rupee amounts, percentages, targets) pulled from paragraphs by code,
+   not by the AI, each shown with its sentence and paragraph number. Zero risk of
+   invented numbers; ideal for quick revision.
+
+5. Mistake revision with spaced repetition
+   Wrongly answered questions come back after 1, 3 and 7 days until answered
+   correctly. Feeds the streak and the weak-topic list on the dashboard.
+
+6. Report a question
+   Users can flag a question they think is wrong; it is hidden from exams until
+   reviewed. Flags also become evaluation data for the report.
+
+7. One-page revision sheet
+   Download a topic's summary with all source paragraphs and page numbers as a
+   printable PDF.
+
+8. Ask-the-speech (optional, higher risk)
+   A free-text question answered only from the selected speech, with citations,
+   and refused when the speech does not cover it. Adds the most risk of misuse,
+   so it should come last, if at all.

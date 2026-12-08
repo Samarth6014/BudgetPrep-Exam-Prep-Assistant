@@ -1,0 +1,134 @@
+{
+  "speeches": [
+    {
+      "speech_id": "2016-17_full",
+      "budget_year": "2016-17",
+      "speech_type": "Full",
+      "filename": "bs201617.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2016-2017/ub2016-17/bs/bs.pdf",
+      "sha256": "a9649e4da849d8e82cad0e33753213902463890146ffd860e7f1fb8f4f08082f",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2017-18_full",
+      "budget_year": "2017-18",
+      "speech_type": "Full",
+      "filename": "bs201718.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2017-2018/ub2017-18/bs/bs.pdf",
+      "sha256": "e43d6e98e28100cf77e4af2a6a11a730111ff0e2809a6414fa51fa48cdc18f6a",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2018-19_full",
+      "budget_year": "2018-19",
+      "speech_type": "Full",
+      "filename": "bs201819.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2018-2019/ub2018-19/bs/bs.pdf",
+      "sha256": "50f490b7d2031406544cd92fb37fd7969e0f32dcf80c45aad8a75700ec26385c",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2019-20_interim",
+      "budget_year": "2019-20",
+      "speech_type": "Interim",
+      "filename": "bs201920(I).pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2019-20(I)/ub2019-20/bs/bs.pdf",
+      "sha256": "73d30725f07cc191621e528d7bf96182ef091caa0d57587a89f29be343c6f8c5",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2019-20_full",
+      "budget_year": "2019-20",
+      "speech_type": "Full",
+      "filename": "bs201920.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2019-20/ub2019-20/bs/bs.pdf",
+      "sha256": "01ea04c3904b8fede9b358b9de9049f561fa51c90ec012462b2b42ae4f7b1bad",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2020-21_full",
+      "budget_year": "2020-21",
+      "speech_type": "Full",
+      "filename": "bs202021.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2020-21/doc/Budget_Speech.pdf",
+      "sha256": "411e0a5b84e6d44da1db848d1d48639341983d0d17d24c7274748863a8d4f323",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2021-22_full",
+      "budget_year": "2021-22",
+      "speech_type": "Full",
+      "filename": "bs202122.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2021-22/doc/Budget_Speech.pdf",
+      "sha256": "b935c9d6d2d67875b24c1dd77b1c2f55166cde466ac31dfd5728fb2bd465faa4",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2022-23_full",
+      "budget_year": "2022-23",
+      "speech_type": "Full",
+      "filename": "bs202223.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2022-23/doc/Budget_Speech.pdf",
+      "sha256": "9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2023-24_full",
+      "budget_year": "2023-24",
+      "speech_type": "Full",
+      "filename": "bs2023_24.pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2023-24/doc/Budget_Speech.pdf",
+      "sha256": "6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2024-25_interim",
+      "budget_year": "2024-25",
+      "speech_type": "Interim",
+      "filename": "bs2024_25(I).pdf",
+      "official_url": "https://www.indiabudget.gov.in/budget2024-25(I)/doc/Budget_Speech.pdf",
+      "sha256": "7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2024-25_full",
+      "budget_year": "2024-25",
+      "speech_type": "Full",
+      "filename": "bs2024_25.pdf",
+      "official_url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+      "sha256": "c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2025-26_full",
+      "budget_year": "2025-26",
+      "speech_type": "Full",
+      "filename": "bs2025_26.pdf",
+      "official_url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+      "sha256": "6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0",
+      "status": "available",
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "speech_id": "2026-27_full",
+      "budget_year": "2026-27",
+      "speech_type": "Full",
+      "filename": null,
+      "official_url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+      "sha256": null,
+      "status": "pending",
+      "recorded_date": "2026-12-08"
+    }
+  ]
+}

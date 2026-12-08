@@ -1,0 +1,53 @@
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.detail || data.message || `Request failed (${res.status})`);
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+export const api = {
+  health: () => request('/health'),
+  getSpeeches: () => request('/speeches'),
+  getTopics: (year, speech) =>
+    request(`/topics?year=${encodeURIComponent(year)}&speech=${encodeURIComponent(speech)}`),
+  postStudy: (budget_year, speech_type, topic) =>
+    request('/study', {
+      method: 'POST',
+      body: JSON.stringify({ budget_year, speech_type, topic }),
+    }),
+  getSource: (year, speech, para) =>
+    request(
+      `/source?year=${encodeURIComponent(year)}&speech=${encodeURIComponent(speech)}&para=${encodeURIComponent(para)}`
+    ),
+  getTimeline: (topic) => request(`/timeline?topic=${encodeURIComponent(topic)}`),
+  setupExam: (payload) =>
+    request('/exam/setup', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  saveExamAnswer: (attemptId, question_id, option_index) =>
+    request(`/exam/${encodeURIComponent(attemptId)}/answer`, {
+      method: 'POST',
+      body: JSON.stringify({ question_id, option_index }),
+    }),
+  submitExam: (attemptId, terminated_reason = null) =>
+    request(`/exam/${encodeURIComponent(attemptId)}/submit`, {
+      method: 'POST',
+      body: JSON.stringify({ terminated_reason }),
+    }),
+  getExamResults: (attemptId) => request(`/exam/${encodeURIComponent(attemptId)}/results`),
+  getDashboard: () => request('/dashboard'),
+};

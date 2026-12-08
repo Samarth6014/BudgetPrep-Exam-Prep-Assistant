@@ -1,0 +1,8 @@
+# Lean web dependencies for Render Free (512 MB RAM) — excludes PyMuPDF/ingestion
+fastapi>=0.115
+uvicorn[standard]>=0.32
+supabase>=2.10
+google-genai>=1.0
+groq>=0.15
+python-dotenv>=1.0
+pydantic>=2.9.0
