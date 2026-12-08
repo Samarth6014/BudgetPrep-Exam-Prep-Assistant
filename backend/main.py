@@ -7,6 +7,7 @@ import os
 import time
 import uuid
 from dataclasses import asdict
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -144,6 +145,7 @@ FALLBACK_QUESTION_BANK: list[dict[str, Any]] = [
 ]
 
 
+@lru_cache(maxsize=1)
 def _get_clients() -> tuple[Client, Any, Groq]:
     supa_url = os.getenv("SUPABASE_URL", "").strip()
     supa_key = os.getenv("SUPABASE_SERVICE_KEY", "").strip()
