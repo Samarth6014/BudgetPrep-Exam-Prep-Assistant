@@ -13,6 +13,8 @@ from google import genai
 from google.genai import types
 from supabase import Client, create_client
 
+from topics import topic_query_text
+
 EMBED_MODEL = "gemini-embedding-001"
 EMBED_DIM = 768
 DEFAULT_TOP_K = 8
@@ -123,7 +125,8 @@ def retrieve_for_topic(
             topic=clean_topic,
         )
 
-    query_vec = embed_query_cached(gemini_client, clean_topic, cache=query_cache)
+    # Embed the catalog's descriptive query text (bare topic names retrieve poorly)
+    query_vec = embed_query_cached(gemini_client, topic_query_text(clean_topic), cache=query_cache)
     rpc_resp = supabase.rpc(
         "match_chunks_by_speech",
         {

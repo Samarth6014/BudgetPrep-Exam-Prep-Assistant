@@ -15,7 +15,9 @@ services:
       - key: GROQ_TEMPERATURE
         value: "0.2"
       - key: GROQ_MAX_TOKENS
-        value: "500"
+        value: "4096"
+      - key: GROQ_REASONING_EFFORT
+        value: low
       - key: GROQ_DAILY_TOKEN_BUDGET
         value: "150000"
       - key: SUPABASE_URL

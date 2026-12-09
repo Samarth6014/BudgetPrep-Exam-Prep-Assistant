@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import math
 import os
+import random
 import time
 import uuid
 from dataclasses import asdict
@@ -24,11 +26,14 @@ from guardrails import (
     AVAILABLE_YEARS,
     INTERIM_YEARS,
     PENDING_YEARS,
+    normalize_for_match,
+    validate_mcqs,
     validate_selection,
     validate_study_set,
 )
-from retrieval import retrieve_for_topic
+from retrieval import DEFAULT_MIN_SIMILARITY, deduplicate_chunks, embed_query_cached, retrieve_for_topic
 from timeline import build_topic_timeline
+from topics import TOPIC_CATALOG
 
 load_dotenv(".env")
 load_dotenv("backend/.env")
@@ -56,93 +61,18 @@ QUERY_EMBED_CACHE: dict[str, list[float]] = {}
 EXAM_ATTEMPTS: dict[str, dict[str, Any]] = {}
 EXAM_HISTORY: list[dict[str, Any]] = []
 
-FALLBACK_QUESTION_BANK: list[dict[str, Any]] = [
-    {
-        "id": "qb-2025-26-agri-1",
-        "speech": "2025–26 Full",
-        "topic": "Agriculture",
-        "complexity": "numerical",
-        "para_no": "22",
-        "page": 9,
-        "question": "Under the Union Budget 2025–26, the short-term loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to what amount?",
-        "options": [
-            "₹4 lakh for allied dairy and fisheries loans only",
-            "₹5 lakh for loans taken through the Kisan Credit Card",
-            "₹6 lakh for PM Dhan-Dhaanya Krishi Yojana districts",
-            "₹7.5 lakh with zero collateral requirement",
-        ],
-        "correct_index": 1,
-        "explanation": "Para 22 states the MISS limit is raised from ₹3 lakh to ₹5 lakh for 7.7 crore farmers, fishermen, and dairy farmers.",
-    },
-    {
-        "id": "qb-2025-26-agri-2",
-        "speech": "2025–26 Full",
-        "topic": "Agriculture",
-        "complexity": "recall",
-        "para_no": "12",
-        "page": 5,
-        "question": "How many districts are targeted under the Prime Minister Dhan-Dhaanya Krishi Yojana announced in Union Budget 2025–26?",
-        "options": [
-            "50 aspirational districts",
-            "75 border districts",
-            "100 districts with low productivity",
-            "150 rain-fed districts",
-        ],
-        "correct_index": 2,
-        "explanation": "Para 12 specifies 100 districts with low productivity, moderate crop intensity, and below-average credit parameters.",
-    },
-    {
-        "id": "qb-2025-26-agri-3",
-        "speech": "2025–26 Full",
-        "topic": "Agriculture",
-        "complexity": "conceptual",
-        "para_no": "15",
-        "page": 6,
-        "question": "Which agencies are tasked with procuring Tur, Urad, and Masoor under the 6-year Mission for Aatmanirbharta in Pulses?",
-        "options": [
-            "FCI and State Warehousing Corp",
-            "NAFED and NCCF",
-            "NABARD and SIDBI",
-            "APEDA and TRIFED",
-        ],
-        "correct_index": 1,
-        "explanation": "Para 15 states NAFED and NCCF will procure pulses from registered farmers over the next 4 years.",
-    },
-    {
-        "id": "qb-2025-26-infra-1",
-        "speech": "2025–26 Full",
-        "topic": "Infrastructure",
-        "complexity": "numerical",
-        "para_no": "45",
-        "page": 15,
-        "question": "What outlay is proposed in Union Budget 2025–26 for 50-year interest-free loans to states for capital expenditure?",
-        "options": [
-            "₹1,00,000 crore",
-            "₹1,50,000 crore",
-            "₹2,00,000 crore",
-            "₹50,000 crore",
-        ],
-        "correct_index": 1,
-        "explanation": "Para 45 proposes an outlay of ₹1.5 lakh crore for 50-year interest-free loans to states for capex.",
-    },
-    {
-        "id": "qb-2025-26-msme-1",
-        "speech": "2025–26 Full",
-        "topic": "MSME & Industry",
-        "complexity": "conceptual",
-        "para_no": "34",
-        "page": 12,
-        "question": "What new credit instrument is announced for micro enterprises registered on the Udyam portal in Union Budget 2025–26?",
-        "options": [
-            "Interest-free Sovereign Bonds",
-            "Customized Credit Cards with ₹5 lakh limit",
-            "Export-only Forex Vouchers",
-            "Zero-margin Collateral Grants",
-        ],
-        "correct_index": 1,
-        "explanation": "Para 34 announces customized Credit Cards with a ₹5 lakh limit for micro enterprises registered on Udyam.",
-    },
-]
+# Validated MCQ pool, keyed by "year|speech_type|topic". Every entry was generated
+# from retrieved paragraphs and passed guardrails.validate_mcqs, so each one cites
+# a real paragraph. (In-memory: it is rebuilt after a Render restart/spin-down.)
+QUESTION_POOL: dict[str, list[dict[str, Any]]] = {}
+SERVED_COUNT: dict[str, int] = {}
+TOPIC_AVAILABILITY_CACHE: dict[tuple[str, str], dict[str, int]] = {}
+
+SECONDS_PER_QUESTION = 90
+EXAM_RETRIEVAL_TOP_K = 16
+EXAM_PARAS_PER_BATCH = 6
+EXAM_MAX_GENERATION_CALLS = 8
+TOPIC_COUNT_TOP_K = 25
 
 
 @lru_cache(maxsize=1)
@@ -219,6 +149,51 @@ def list_speeches() -> dict:
     return {"years": years}
 
 
+def _topic_evidence_counts(budget_year: str, speech_type: str) -> Optional[dict[str, int]]:
+    """Count paragraphs in one speech that pass the retrieval threshold for each topic.
+
+    Returns None when the backend is not configured or the lookup fails, so the
+    caller can show topics as "not yet checked" instead of inventing counts.
+    """
+    cache_key = (budget_year, speech_type)
+    if cache_key in TOPIC_AVAILABILITY_CACHE:
+        return TOPIC_AVAILABILITY_CACHE[cache_key]
+    try:
+        supabase, gemini_client, _ = _get_clients()
+        counts: dict[str, int] = {}
+        for t in TOPIC_CATALOG:
+            vec = embed_query_cached(gemini_client, t["query_text"], cache=QUERY_EMBED_CACHE)
+            hits = (
+                supabase.rpc(
+                    "match_chunks_by_speech",
+                    {
+                        "p_budget_year": budget_year,
+                        "p_speech_type": speech_type,
+                        "p_query_embedding": vec,
+                        "p_match_count": TOPIC_COUNT_TOP_K,
+                        "p_min_similarity": DEFAULT_MIN_SIMILARITY,
+                    },
+                ).execute().data
+                or []
+            )
+            hits = [
+                h
+                for h in hits
+                if h.get("budget_year") == budget_year and h.get("speech_type") == speech_type
+            ]
+            counts[t["name"]] = len(deduplicate_chunks(hits))
+    except Exception:
+        return None
+    TOPIC_AVAILABILITY_CACHE[cache_key] = counts
+    return counts
+
+
+@app.get("/topics/catalog")
+def topic_catalog() -> dict:
+    """Names of all supported topics (no per-speech availability check)."""
+    return {"topics": [{"id": t["id"], "name": t["name"], "icon": t["icon"]} for t in TOPIC_CATALOG]}
+
+
 @app.get("/topics")
 def list_topics(
     year: str = Query(default="2025-26"),
@@ -230,51 +205,35 @@ def list_topics(
     if speech == "Interim" and norm_year not in INTERIM_YEARS:
         raise HTTPException(status_code=422, detail=f"No Interim speech exists for {norm_year}.")
 
-    topics = [
-        {
-            "id": "agriculture",
-            "name": "Agriculture",
-            "icon": "agriculture",
-            "paraCount": 18,
-            "featured": True,
-            "subtitle": "Primary Priority",
-            "description": "KCC loan limit enhancement, farmer credit, irrigation, and crop productivity.",
-            "available": True,
-        },
-        {
-            "id": "income-tax",
-            "name": "Income Tax",
-            "icon": "receipt_long",
-            "paraCount": 14,
-            "description": "Tax regime slabs, rebate thresholds, TDS rationalization, and exemptions.",
-            "available": True,
-        },
-        {
-            "id": "banking",
-            "name": "Banking & Financial Sector",
-            "icon": "savings",
-            "paraCount": 12,
-            "description": "Insurance FDI, credit enhancement, and financial inclusion measures.",
-            "available": True,
-        },
-        {
-            "id": "msme",
-            "name": "MSME & Industry",
-            "icon": "factory",
-            "paraCount": 15,
-            "description": "MSME classification, credit guarantees, and manufacturing incentives.",
-            "available": True,
-        },
-        {
-            "id": "infrastructure",
-            "name": "Infrastructure",
-            "icon": "engineering",
-            "paraCount": 11,
-            "description": "Capital expenditure outlays, transport corridors, and regional connectivity.",
-            "available": True,
-        },
-    ]
-    return {"budget_year": norm_year, "speech_type": speech, "topics": topics}
+    counts = _topic_evidence_counts(norm_year, speech)
+    topics = []
+    for t in TOPIC_CATALOG:
+        count = counts.get(t["name"]) if counts is not None else None
+        # Same evidence gate as retrieval: a topic needs >= 2 matching paragraphs.
+        available = True if count is None else count >= 2
+        topics.append(
+            {
+                "id": t["id"],
+                "name": t["name"],
+                "icon": t["icon"],
+                "paraCount": count,
+                "description": t["description"]
+                if available
+                else "Fewer than 2 matching paragraphs in this speech.",
+                "available": available,
+            }
+        )
+    # Most-covered topics first; unavailable ones last.
+    topics.sort(key=lambda x: (not x["available"], -(x["paraCount"] or 0)))
+    if topics and topics[0]["available"]:
+        topics[0]["featured"] = True
+        topics[0]["subtitle"] = "Most covered" if counts is not None else "Topic"
+    return {
+        "budget_year": norm_year,
+        "speech_type": speech,
+        "counts_checked": counts is not None,
+        "topics": topics,
+    }
 
 
 @app.post("/study")
@@ -326,10 +285,16 @@ def study_topic(req: StudyRequest) -> dict:
         }
 
     val = validate_study_set(gen.data, ret.chunks, sel.budget_year, sel.speech_type)
-    if val.status != "ok":
+    chunk_meta = {str(c["para_no"]): c for c in ret.chunks}
+
+    # Validated MCQs also feed the exam question pool for this speech + topic.
+    if val.mcqs:
+        _add_to_pool(sel.budget_year, sel.speech_type, sel.topic, val.mcqs, chunk_meta)
+
+    if not val.summary_points:
         return {
-            "status": val.status,
-            "message": val.message,
+            "status": "insufficient_source_material",
+            "message": "No summary point could be verified against the retrieved paragraphs.",
             "budget_year": sel.budget_year,
             "speech_type": sel.speech_type,
             "topic": sel.topic,
@@ -337,16 +302,20 @@ def study_topic(req: StudyRequest) -> dict:
             "mcqs": [],
         }
 
-    chunk_meta = {str(c["para_no"]): c for c in ret.chunks}
+    mcq_ok = val.status == "ok"
     return {
         "status": "ok",
         "message": val.message,
+        "mcq_status": "ok" if mcq_ok else "insufficient_source_material",
+        "mcq_message": "5 validated MCQs."
+        if mcq_ok
+        else "The retrieved paragraphs did not support 5 verifiable MCQs for this topic.",
         "budget_year": sel.budget_year,
         "speech_type": sel.speech_type,
         "topic": sel.topic,
         "summary_points": [
             {
-                "id": f"p{sp.para_no}",
+                "id": f"p{sp.para_no}-{idx}",
                 "text": sp.text,
                 "para_no": sp.para_no,
                 "page": chunk_meta[sp.para_no]["page"],
@@ -385,6 +354,32 @@ def get_source(
                         "verbatimText": row["text"],
                         "officialUrl": row["official_url"],
                     }
+
+    # On Render the processed JSONL is not deployed (it is git-ignored), so read the
+    # same paragraph from the Supabase chunks table instead.
+    row = None
+    try:
+        supabase, _, _ = _get_clients()
+        resp = (
+            supabase.table("chunks")
+            .select("budget_year, speech_type, part, heading, para_no, page, page_end, official_url, text")
+            .eq("speech_id", speech_id)
+            .eq("para_no", str(para))
+            .limit(1)
+            .execute()
+        )
+        row = (resp.data or [None])[0]
+    except Exception:
+        row = None
+    if row:
+        return {
+            "speechBadge": f"{row['budget_year']} · {row['speech_type']} · {row['part']} · {row['heading']}",
+            "paraNo": str(row["para_no"]),
+            "page": str(row["page"]),
+            "pageEnd": str(row["page_end"]),
+            "verbatimText": row["text"],
+            "officialUrl": row["official_url"],
+        }
 
     raise HTTPException(status_code=404, detail=f"Paragraph {para} not found in {speech_id}.")
 
@@ -434,18 +429,198 @@ def _allocate_question_times(questions: list[dict], total_seconds: int) -> list[
     return allocs
 
 
+def _pool_key(budget_year: str, speech_type: str, topic: str) -> str:
+    return f"{budget_year}|{speech_type}|{topic}"
+
+
+def _speech_label(budget_year: str, speech_type: str) -> str:
+    return f"{budget_year.replace('-', '–')} {speech_type}"
+
+
+def _add_to_pool(
+    budget_year: str,
+    speech_type: str,
+    topic: str,
+    validated: list,
+    chunk_meta: dict[str, dict],
+) -> int:
+    """Add validated MCQs to the pool, skipping stems already present. Returns count added."""
+    pool = QUESTION_POOL.setdefault(_pool_key(budget_year, speech_type, topic), [])
+    seen = {normalize_for_match(q["question"]) for q in pool}
+    added = 0
+    for m in validated:
+        norm = normalize_for_match(m.question)
+        if norm in seen or m.para_no not in chunk_meta:
+            continue
+        seen.add(norm)
+        pool.append(
+            {
+                "id": f"q-{uuid.uuid4().hex[:12]}",
+                "speech": _speech_label(budget_year, speech_type),
+                "topic": topic,
+                "complexity": m.complexity,
+                "para_no": m.para_no,
+                "page": chunk_meta[m.para_no].get("page"),
+                "question": m.question,
+                "options": list(m.options),
+                "correct_index": m.correct_index,
+                "explanation": m.explanation,
+            }
+        )
+        added += 1
+    return added
+
+
+def _grow_pool(budget_year: str, speech_type: str, topic: str, max_calls: int) -> tuple[int, int, Optional[str]]:
+    """Generate and validate new MCQs for one speech+topic from a random paragraph sample.
+
+    Returns (questions_added, generation_calls_used, note_or_None).
+    """
+    if max_calls <= 0:
+        return 0, 0, None
+    supabase, gemini_client, groq_client = _get_clients()
+    ret = retrieve_for_topic(
+        supabase=supabase,
+        gemini_client=gemini_client,
+        budget_year=budget_year,
+        speech_type=speech_type,
+        topic=topic,
+        top_k=EXAM_RETRIEVAL_TOP_K,
+        query_cache=QUERY_EMBED_CACHE,
+    )
+    if ret.status != "ok":
+        return 0, 0, ret.message
+
+    chunk_meta = {str(c["para_no"]): c for c in ret.chunks}
+    added = 0
+    calls = 0
+    note = None
+    while calls < max_calls:
+        pool = QUESTION_POOL.get(_pool_key(budget_year, speech_type, topic), [])
+        sample = random.sample(ret.chunks, min(EXAM_PARAS_PER_BATCH, len(ret.chunks)))
+        gen = generate_study_set(
+            groq_client=groq_client,
+            budget_year=budget_year,
+            speech_type=speech_type,
+            topic=topic,
+            chunks=sample,
+            config=GEN_CONFIG,
+            budget=DAILY_BUDGET,
+            include_summary=False,
+            avoid_questions=[q["question"] for q in pool],
+            temperature=max(GEN_CONFIG.temperature, 0.6),
+        )
+        calls += 1
+        if gen.status == "temporarily_unavailable":
+            note = gen.message
+            break
+        if gen.status != "ok" or gen.data is None:
+            continue
+        seen = {normalize_for_match(q["question"]) for q in pool}
+        valid, _ = validate_mcqs(gen.data.mcqs, sample, budget_year, speech_type, seen)
+        added += _add_to_pool(budget_year, speech_type, topic, valid, chunk_meta)
+        break  # one successful batch per call of _grow_pool; caller decides whether to continue
+    return added, calls, note
+
+
+def _parse_speech_label(label: str) -> tuple[str, str]:
+    """'2025–26 Full' -> ('2025-26', 'Full')."""
+    parts = (label or "").replace("–", "-").split()
+    year = parts[0] if parts else ""
+    stype = parts[1].capitalize() if len(parts) > 1 else "Full"
+    return year, stype
+
+
+def _shuffle_options(q: dict) -> dict:
+    """Return an attempt copy of a pool question with its options in a random order."""
+    order = list(range(len(q["options"])))
+    random.shuffle(order)
+    copy = dict(q)
+    copy["options"] = [q["options"][i] for i in order]
+    copy["correct_index"] = order.index(q["correct_index"])
+    return copy
+
+
 @app.post("/exam/setup")
 def exam_setup(req: ExamSetupRequest) -> dict:
     if not req.rules_accepted:
         raise HTTPException(status_code=422, detail="Pre-exam rules must be accepted before starting.")
 
-    pool = [
-        q
-        for q in FALLBACK_QUESTION_BANK
-        if (not req.topics or q["topic"] in req.topics)
-    ] or FALLBACK_QUESTION_BANK
-    selected = pool[: min(req.question_count, len(pool))]
-    total_seconds = len(selected) * 90
+    # 1. Resolve every (speech, topic) combination through the same allowlist gate.
+    combos: list[tuple[str, str, str]] = []
+    notes: list[str] = []
+    for label in req.speeches or []:
+        year, stype = _parse_speech_label(label)
+        for topic in req.topics or []:
+            sel = validate_selection(year, stype, topic)
+            if sel.allowed:
+                if (sel.budget_year, sel.speech_type, sel.topic) not in combos:
+                    combos.append((sel.budget_year, sel.speech_type, sel.topic))
+            else:
+                notes.append(sel.message)
+    if not combos:
+        raise HTTPException(
+            status_code=422,
+            detail="Select at least one available speech and one supported topic. " + " ".join(notes),
+        )
+
+    need = req.question_count
+    per_combo = math.ceil(need / len(combos))
+    # Aim for a pool larger than what we serve, so repeat attempts get different questions.
+    target_pool = per_combo * 2
+
+    # 2. Grow pools with fresh, validated questions where they are too small.
+    calls_left = EXAM_MAX_GENERATION_CALLS
+    for _round in range(3):
+        progressed = False
+        for combo in combos:
+            if calls_left <= 0:
+                break
+            pool = QUESTION_POOL.get(_pool_key(*combo), [])
+            if len(pool) >= target_pool:
+                continue
+            added, used, note = _grow_pool(*combo, max_calls=1)
+            calls_left -= used
+            progressed = progressed or added > 0
+            if note and note not in notes:
+                notes.append(note)
+        if calls_left <= 0 or not progressed:
+            break
+
+    # 3. Pick least-served questions from each combo (random tie-break), then shuffle.
+    def _ranked(pool: list[dict]) -> list[dict]:
+        return sorted(pool, key=lambda q: (SERVED_COUNT.get(q["id"], 0), random.random()))
+
+    selected: list[dict] = []
+    leftovers: list[dict] = []
+    for combo in combos:
+        ranked = _ranked(QUESTION_POOL.get(_pool_key(*combo), []))
+        selected.extend(ranked[:per_combo])
+        leftovers.extend(ranked[per_combo:])
+    if len(selected) < need:
+        selected.extend(_ranked(leftovers)[: need - len(selected)])
+    random.shuffle(selected)
+    selected = selected[:need]
+
+    if not selected:
+        raise HTTPException(
+            status_code=503,
+            detail="No verifiable questions could be generated for this selection right now. "
+            + " ".join(notes),
+        )
+
+    for q in selected:
+        SERVED_COUNT[q["id"]] = SERVED_COUNT.get(q["id"], 0) + 1
+    selected = [_shuffle_options(q) for q in selected]
+
+    notice = None
+    if len(selected) < need:
+        notice = (
+            f"Only {len(selected)} of {need} questions could be generated and verified against "
+            "the selected speech paragraphs. The exam uses only these, rather than unsupported questions."
+        )
+
+    total_seconds = len(selected) * SECONDS_PER_QUESTION
     allocs = _allocate_question_times(selected, total_seconds)
 
     attempt_id = str(uuid.uuid4())
@@ -479,6 +654,8 @@ def exam_setup(req: ExamSetupRequest) -> dict:
     return {
         "attempt_id": attempt_id,
         "total_seconds": total_seconds,
+        "requested_count": need,
+        "notice": notice,
         "questions": client_questions,
     }
 

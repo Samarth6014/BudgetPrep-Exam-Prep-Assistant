@@ -1,39 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
-
-const DEFAULT_QUESTIONS = [
-  {
-    id: 'q1',
-    speech: '2025–26 Full · Agriculture',
-    complexity: 'Recall',
-    allocatedSeconds: 60,
-    question: 'How many districts are targeted under the Prime Minister Dhan-Dhaanya Krishi Yojana announced in Union Budget 2025–26?',
-    options: ['50 aspirational districts', '75 border districts', '100 districts with low productivity', '150 rain-fed districts'],
-  },
-  {
-    id: 'q2',
-    speech: '2025–26 Full · Agriculture',
-    complexity: 'Conceptual',
-    allocatedSeconds: 75,
-    question: 'Which agencies are tasked with procuring Tur, Urad, and Masoor under the 6-year Mission for Aatmanirbharta in Pulses?',
-    options: ['FCI and State Warehousing Corp', 'NAFED and NCCF', 'NABARD and SIDBI', 'APEDA and TRIFED'],
-  },
-  {
-    id: 'q3',
-    speech: '2025–26 Full · Agriculture',
-    complexity: 'Numerical',
-    allocatedSeconds: 90,
-    question:
-      'Under the Union Budget 2025–26, the short-term loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to what amount?',
-    options: [
-      '₹4 lakh for allied dairy and fisheries loans only',
-      '₹5 lakh for loans taken through the Kisan Credit Card',
-      '₹6 lakh for PM Dhan-Dhaanya Krishi Yojana districts',
-      '₹7.5 lakh with zero collateral requirement',
-    ],
-  },
-];
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -45,7 +12,9 @@ export default function ExaminationScreen({
   const navigate = useNavigate();
   const { state } = useLocation();
   const attemptId = state?.attempt_id || null;
-  const questions = state?.questions?.length ? state.questions : DEFAULT_QUESTIONS;
+  // Only questions issued by the backend for this attempt are ever shown (no placeholders).
+  const questions = state?.questions || [];
+  const notice = state?.notice || '';
   const initialTotalSeconds = state?.total_seconds || 900;
 
   const submitDialogRef = useRef(null);
@@ -83,7 +52,7 @@ export default function ExaminationScreen({
   };
 
   useEffect(() => {
-    if (!enableAntiCheat) return undefined;
+    if (!enableAntiCheat || !questions.length) return undefined;
     const terminate = () => {
       submitToBackend('left_exam_window');
     };
@@ -113,6 +82,22 @@ export default function ExaminationScreen({
     submitToBackend(null);
   };
 
+  if (!questions.length) {
+    return (
+      <div className="bg-warm-parchment text-charcoal font-body min-h-screen flex items-center justify-center p-gutter-lg">
+        <div className="surface-3d-light rounded-xl bg-pure-white border border-warm-stone p-6 shadow-md max-w-md flex flex-col gap-4">
+          <h1 className="font-headline text-headline-md text-charcoal">No exam in progress</h1>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Start an exam from the setup page so questions can be generated from the speeches you choose.
+          </p>
+          <Link to="/exam/setup" className="btn-3d self-start px-4 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg">
+            Go to exam setup
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const mm = String(Math.floor(remainingTotal / 60)).padStart(2, '0');
   const ss = String(remainingTotal % 60).padStart(2, '0');
   const qRem = Math.max(0, currentQ.allocatedSeconds - questionElapsed);
@@ -134,6 +119,12 @@ export default function ExaminationScreen({
           </span>
         </div>
       </div>
+
+      {notice && (
+        <p className="max-w-4xl w-full mx-auto mt-4 px-gutter-md md:px-gutter-lg font-body text-body-md text-copper-deep" role="note">
+          {notice}
+        </p>
+      )}
 
       {/* Distraction-Free Single-Question Bento Card */}
       <main className="max-w-4xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex-1 flex items-center">

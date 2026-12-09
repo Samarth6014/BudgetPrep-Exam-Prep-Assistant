@@ -33,7 +33,7 @@ def test_EC_SEC_03_cors_allows_configured_origin_only():
     assert "http://localhost:5173" in origins
 
 
-def test_EC_SEC_04_EC_EXS_07_exam_setup_never_leaks_answers():
+def test_EC_SEC_04_EC_EXS_07_exam_setup_never_leaks_answers(seeded_pool):
     setup = api_main.exam_setup(
         api_main.ExamSetupRequest(
             speeches=["2025–26 Full"],

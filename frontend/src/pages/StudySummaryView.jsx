@@ -3,36 +3,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Navbar from '../components/Navbar';
 
-const DEFAULT_SUMMARY_POINTS = [
-  {
-    id: 'p22',
-    text: 'The loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to ₹5 lakh, benefiting 7.7 crore farmers, fishermen, and dairy farmers.',
-    para_no: '22',
-    page: 9,
-    speechLabel: '2025–26 Full',
-    officialUrl: 'https://www.indiabudget.gov.in',
-    featured: true,
-  },
-  {
-    id: 'p12',
-    text: 'Prime Minister Dhan-Dhaanya Krishi Yojana will cover 100 districts with low productivity, moderate crop intensity, and below-average credit parameters, benefiting 1.7 crore farmers.',
-    para_no: '12',
-    page: 5,
-    speechLabel: '2025–26 Full',
-    officialUrl: 'https://www.indiabudget.gov.in',
-    featured: false,
-  },
-  {
-    id: 'p15',
-    text: 'A 6-year Mission for Aatmanirbharta in Pulses will focus on Tur, Urad, and Masoor, with NAFED and NCCF procuring pulses from registered farmers over the next 4 years.',
-    para_no: '15',
-    page: 6,
-    speechLabel: '2025–26 Full',
-    officialUrl: 'https://www.indiabudget.gov.in',
-    featured: false,
-  },
-];
-
 export default function StudySummaryView({ onViewSource }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -40,19 +10,25 @@ export default function StudySummaryView({ onViewSource }) {
   const speechType = searchParams.get('speech') || 'Full';
   const topic = searchParams.get('topic') || 'Agriculture';
 
-  const [summaryPoints, setSummaryPoints] = useState(DEFAULT_SUMMARY_POINTS);
-  const [status, setStatus] = useState('waking'); // 'ok' | 'waking' | 'insufficient' | 'unavailable'
+  const [summaryPoints, setSummaryPoints] = useState([]);
+  const [status, setStatus] = useState('waking'); // 'waking' | 'ok' | 'insufficient' | 'unavailable'
   const [statusMessage, setStatusMessage] = useState('');
+  const [mcqMessage, setMcqMessage] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
     setStatus('waking');
+    setStatusMessage('');
+    setMcqMessage('');
+    setSummaryPoints([]);
     api
       .postStudy(budgetYear, speechType, topic)
       .then((res) => {
         if (!active) return;
-        if (res.status === 'ok') {
-          setSummaryPoints(res.summary_points?.length ? res.summary_points : DEFAULT_SUMMARY_POINTS);
+        if (res.status === 'ok' && res.summary_points?.length) {
+          setSummaryPoints(res.summary_points);
+          setMcqMessage(res.mcq_status && res.mcq_status !== 'ok' ? res.mcq_message : '');
           setStatus('ok');
         } else if (res.status === 'insufficient_source_material') {
           setStatusMessage(res.message);
@@ -64,19 +40,18 @@ export default function StudySummaryView({ onViewSource }) {
       })
       .catch((err) => {
         if (!active) return;
-        // Keep demo/offline preview usable when backend API keys aren't configured yet
-        if (err.status === 503) {
-          setStatusMessage(err.message);
-          setStatus('ok');
-        } else {
-          setStatusMessage(err.message || 'Unable to load summary.');
-          setStatus('unavailable');
-        }
+        // Never show placeholder content: only verified summary points are displayed.
+        setStatusMessage(err.message || 'Unable to load summary.');
+        setStatus('unavailable');
       });
     return () => {
       active = false;
     };
-  }, [budgetYear, speechType, topic]);
+  }, [budgetYear, speechType, topic, reloadKey]);
+
+  const quizLink = `/exam/setup?year=${encodeURIComponent(budgetYear)}&speech=${encodeURIComponent(
+    speechType
+  )}&topic=${encodeURIComponent(topic)}`;
 
   const handleOpenSource = (point) => {
     if (onViewSource) {
@@ -95,19 +70,21 @@ export default function StudySummaryView({ onViewSource }) {
       <section className="bg-deep-forest-green text-on-forest border-b border-dark-outline-variant">
         <div className="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <span className="font-label text-label-sm text-dark-secondary">2025–26 Full · {topic}</span>
+            <span className="font-label text-label-sm text-dark-secondary">
+              {budgetYear} {speechType} · Study Summary
+            </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
-              {topic} &amp; Rural Credit
+              {topic}
             </h1>
           </div>
           <Link
-            to="/exam/setup"
+            to={quizLink}
             className="btn-3d inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-muted-copper text-on-copper hover:bg-dark-secondary self-start md:self-auto transition-colors duration-state-change"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               quiz
             </span>
-            <span className="font-label text-label-lg">Start Topic Quiz (5 MCQs)</span>
+            <span className="font-label text-label-lg">Start Topic Quiz</span>
           </Link>
         </div>
       </section>
@@ -196,44 +173,60 @@ export default function StudySummaryView({ onViewSource }) {
           </article>
         )}
 
-        {/* System & Empty States Preview Strip */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md" aria-label="System status states">
-          <div className="surface-3d-light tilt-3d rounded-lg bg-pure-white/80 backdrop-blur-md border border-warm-stone p-4 flex items-start gap-3">
-            <span className="material-symbols-outlined text-deep-forest-green text-title-lg" aria-hidden="true">
+        {status === 'ok' && mcqMessage && (
+          <p className="rounded-lg bg-sage-tint border border-soft-sage p-4 font-body text-body-md text-on-sage-tint" role="note">
+            {mcqMessage} The summary above is still fully source-verified.
+          </p>
+        )}
+
+        {status === 'waking' && (
+          <div role="status" className="surface-3d-light rounded-lg bg-pure-white/80 backdrop-blur-md border border-warm-stone p-4 flex items-start gap-3">
+            <span className="material-symbols-outlined text-deep-forest-green text-title-lg animate-spin" aria-hidden="true">
               hourglass_top
             </span>
             <div>
-              <h3 className="font-headline text-title-md text-charcoal">Waking server...</h3>
+              <h3 className="font-headline text-title-md text-charcoal">Preparing your summary…</h3>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Cold-start instance is warming up. Your study session will load in a few seconds.
+                Retrieving paragraphs from the {budgetYear} {speechType} speech and verifying every point. If the server
+                was asleep this can take up to a minute.
               </p>
             </div>
           </div>
+        )}
 
-          <div className="surface-3d-light tilt-3d rounded-lg bg-sage-tint border border-soft-sage p-4 flex items-start gap-3">
+        {status === 'insufficient' && (
+          <div role="alert" className="surface-3d-light rounded-lg bg-sage-tint border border-soft-sage p-4 flex items-start gap-3">
             <span className="material-symbols-outlined text-on-sage-tint text-title-lg" aria-hidden="true">
               info
             </span>
             <div>
               <h3 className="font-headline text-title-md text-on-sage-tint">Insufficient source material</h3>
               <p className="font-body text-body-md text-on-sage-tint">
-                This speech contains fewer than two verifiable paragraphs on this topic.
+                The {budgetYear} {speechType} speech does not contain enough verifiable text on “{topic}”, so no summary
+                is shown. {statusMessage}
               </p>
             </div>
           </div>
+        )}
 
-          <div className="surface-3d-light tilt-3d rounded-lg bg-light-secondary-container border border-muted-copper p-4 flex items-start gap-3">
+        {status === 'unavailable' && (
+          <div role="alert" className="surface-3d-light rounded-lg bg-light-secondary-container border border-muted-copper p-4 flex flex-col sm:flex-row sm:items-start gap-3">
             <span className="material-symbols-outlined text-light-on-secondary-container text-title-lg" aria-hidden="true">
               cloud_off
             </span>
-            <div>
-              <h3 className="font-headline text-title-md text-light-on-secondary-container">Temporarily unavailable</h3>
-              <p className="font-body text-body-md text-light-on-secondary-container">
-                Unable to reach the citation service right now. Please retry shortly.
-              </p>
+            <div className="flex-1">
+              <h3 className="font-headline text-title-md text-light-on-secondary-container">Summary could not be generated</h3>
+              <p className="font-body text-body-md text-light-on-secondary-container">{statusMessage}</p>
             </div>
+            <button
+              type="button"
+              onClick={() => setReloadKey((k) => k + 1)}
+              className="btn-3d self-start px-4 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg"
+            >
+              Try again
+            </button>
           </div>
-        </section>
+        )}
       </main>
     </div>
   );

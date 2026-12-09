@@ -27,7 +27,8 @@ def test_env_config_defaults():
     cfg = GenerationConfig.from_env()
     assert cfg.model == "openai/gpt-oss-20b"
     assert cfg.temperature == 0.2
-    assert cfg.max_tokens == 500
+    assert cfg.max_tokens == 4096
+    assert cfg.reasoning_effort == "low"
     assert cfg.daily_token_budget == 150000
 
 
@@ -81,7 +82,8 @@ def test_scenario_1_grounded_generation_with_gpt_oss_20b():
     call_kw = fake_groq.chat.completions.create.call_args.kwargs
     assert call_kw["model"] == "openai/gpt-oss-20b"
     assert call_kw["temperature"] == 0.2
-    assert call_kw["max_tokens"] == 500
+    assert call_kw["max_tokens"] == 4096
+    assert call_kw["extra_body"] == {"reasoning_effort": "low", "include_reasoning": False}
     assert call_kw["response_format"]["type"] == "json_schema"
     assert call_kw["response_format"]["json_schema"]["strict"] is True
     assert "<retrieved_paragraphs>" in call_kw["messages"][1]["content"]

@@ -23,6 +23,7 @@ export const api = {
   getSpeeches: () => request('/speeches'),
   getTopics: (year, speech) =>
     request(`/topics?year=${encodeURIComponent(year)}&speech=${encodeURIComponent(speech)}`),
+  getTopicCatalog: () => request('/topics/catalog'),
   postStudy: (budget_year, speech_type, topic) =>
     request('/study', {
       method: 'POST',

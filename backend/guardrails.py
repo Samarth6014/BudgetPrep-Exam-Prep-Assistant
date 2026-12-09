@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from typing import Literal, Optional
 
 from generation import GeneratedStudySet, MCQItem, SummaryPoint
+from topics import TOPIC_CATALOG, all_topic_names
 
 AVAILABLE_YEARS: tuple[str, ...] = (
     "2016-17",
@@ -23,30 +24,12 @@ AVAILABLE_YEARS: tuple[str, ...] = (
 PENDING_YEARS: tuple[str, ...] = ("2026-27",)
 INTERIM_YEARS: frozenset[str] = frozenset({"2019-20", "2024-25"})
 
-ALLOWED_TOPICS: tuple[str, ...] = (
-    "Agriculture & Rural",
-    "Infrastructure & Transport",
-    "Health & Education",
-    "Taxation & Fiscal Policy",
-    "MSME & Industry",
-    "Energy & Environment",
-    "Digital Economy & Fintech",
-    "Financial Sector & Banking",
-    "Social Welfare & Inclusion",
-    "Governance & Reforms",
-    # Concise aliases accepted by the pre-retrieval gate
-    "Agriculture",
-    "Infrastructure",
-    "Income Tax",
-    "Taxation",
-    "Health",
-    "Education",
-    "MSME",
-    "Energy",
-    "Banking",
-    "Social Welfare",
-)
-ALLOWED_TOPICS_LOWER: dict[str, str] = {t.lower(): t for t in ALLOWED_TOPICS}
+# Topic allowlist comes from the single catalog in topics.py (canonical names + aliases).
+ALLOWED_TOPICS: tuple[str, ...] = tuple(all_topic_names())
+ALLOWED_TOPICS_LOWER: dict[str, str] = {}
+for _t in TOPIC_CATALOG:
+    for _n in (_t["name"], _t["id"], *_t["aliases"]):
+        ALLOWED_TOPICS_LOWER.setdefault(_n.lower(), _t["name"])
 
 BANNED_OPTION_PHRASES = (
     "all of the above",
@@ -255,22 +238,19 @@ def _validate_mcq(
     )
 
 
-def validate_study_set(
+def validate_summary_points(
     generated: GeneratedStudySet,
-    retrieved_chunks: list[dict],
+    retrieved_by_para: dict[str, dict],
     budget_year: str,
     speech_type: str,
-    required_mcqs: int = 5,
-) -> ValidationResult:
-    """Validate LLM summary points and MCQs against retrieved chunks; drop failed items."""
-    retrieved_by_para: dict[str, dict] = {
-        str(ch["para_no"]).strip(): ch for ch in retrieved_chunks
-    }
-    rejected: list[str] = []
-
+    rejected: list[str],
+) -> list[SummaryPoint]:
+    """Keep only summary points that cite a retrieved paragraph and use only its numbers."""
     valid_summary: list[SummaryPoint] = []
+    seen: set[str] = set()
     for sp in generated.summary_points:
         pno = str(sp.para_no).strip()
+        text = (sp.text or "").strip()
         ch = retrieved_by_para.get(pno)
         if ch is None:
             rejected.append(f"Summary point cited unretrieved para_no '{pno}'.")
@@ -278,18 +258,70 @@ def validate_study_set(
         if ch.get("budget_year") != budget_year or ch.get("speech_type") != speech_type:
             rejected.append(f"Summary point cited cross-speech para_no '{pno}'.")
             continue
-        if not sp.text.strip():
+        if not text:
             continue
-        valid_summary.append(SummaryPoint(text=sp.text.strip(), para_no=pno))
+        exempt = _metadata_exempt_numbers(budget_year, pno, ch.get("page"))
+        ungrounded = extract_numbers(text) - extract_numbers(ch["text"]) - exempt
+        if ungrounded:
+            rejected.append(f"Summary point has ungrounded number(s) {sorted(ungrounded)} for para {pno}.")
+            continue
+        norm = normalize_for_match(text)
+        if norm in seen:
+            continue
+        seen.add(norm)
+        valid_summary.append(SummaryPoint(text=text, para_no=pno))
+    return valid_summary
 
-    valid_mcqs: list[ValidatedMCQ] = []
-    seen_questions: set[str] = set()
-    for mcq in generated.mcqs:
-        item, err = _validate_mcq(mcq, retrieved_by_para, budget_year, speech_type, seen_questions)
+
+def validate_mcqs(
+    mcqs: list[MCQItem],
+    retrieved_chunks: list[dict],
+    budget_year: str,
+    speech_type: str,
+    seen_questions: Optional[set[str]] = None,
+) -> tuple[list[ValidatedMCQ], list[str]]:
+    """Validate MCQ candidates against retrieved chunks. Returns (valid, rejected_reasons).
+
+    Pass a shared ``seen_questions`` set to reject stems already in a question pool.
+    """
+    retrieved_by_para = {str(ch["para_no"]).strip(): ch for ch in retrieved_chunks}
+    seen = seen_questions if seen_questions is not None else set()
+    valid: list[ValidatedMCQ] = []
+    rejected: list[str] = []
+    for mcq in mcqs:
+        item, err = _validate_mcq(mcq, retrieved_by_para, budget_year, speech_type, seen)
         if item is not None:
-            valid_mcqs.append(item)
+            valid.append(item)
         elif err:
             rejected.append(err)
+    return valid, rejected
+
+
+def validate_study_set(
+    generated: GeneratedStudySet,
+    retrieved_chunks: list[dict],
+    budget_year: str,
+    speech_type: str,
+    required_mcqs: int = 5,
+) -> ValidationResult:
+    """Validate LLM summary points and MCQs against retrieved chunks; drop failed items.
+
+    The MCQ rule is all-or-nothing (fewer than ``required_mcqs`` valid MCQs ->
+    status insufficient_source_material and no MCQs), but validated summary
+    points are still returned so the study summary can be shown on its own.
+    """
+    retrieved_by_para: dict[str, dict] = {
+        str(ch["para_no"]).strip(): ch for ch in retrieved_chunks
+    }
+    rejected: list[str] = []
+
+    valid_summary = validate_summary_points(
+        generated, retrieved_by_para, budget_year, speech_type, rejected
+    )
+    valid_mcqs, mcq_rejected = validate_mcqs(
+        generated.mcqs, retrieved_chunks, budget_year, speech_type
+    )
+    rejected.extend(mcq_rejected)
 
     if not valid_summary or len(valid_mcqs) < required_mcqs:
         return ValidationResult(
@@ -298,7 +330,7 @@ def validate_study_set(
                 f"Insufficient validated material: {len(valid_summary)} summary points, "
                 f"{len(valid_mcqs)}/{required_mcqs} valid MCQs."
             ),
-            summary_points=[],
+            summary_points=valid_summary,
             mcqs=[],
             rejected_reasons=rejected,
         )
