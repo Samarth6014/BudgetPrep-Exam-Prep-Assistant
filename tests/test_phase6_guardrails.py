@@ -29,7 +29,11 @@ def _sample_chunks():
 def test_pre_retrieval_allowlist_and_refusals():
     ok = validate_selection("2025-26", "Full", "agriculture")
     assert ok.allowed is True
-    assert ok.topic == "Agriculture"
+    assert ok.topic == "Agriculture & Rural Development"
+
+    # Old/short names shown in earlier UI versions still resolve to the catalog
+    assert validate_selection("2025-26", "Full", "Banking & Financial Sector").allowed is True
+    assert validate_selection("2025-26", "Full", "Income Tax").topic == "Income Tax & Direct Taxes"
 
     pending = validate_selection("2026-27", "Full", "Infrastructure")
     assert pending.allowed is False
@@ -50,7 +54,7 @@ def test_pre_retrieval_allowlist_and_refusals():
 
 def test_valid_mcq_passes_with_indian_number_normalization():
     gen = GeneratedStudySet(
-        summary_points=[SummaryPoint(text="Capital expenditure outlay is ₹1.50 lakh crore.", para_no="45")],
+        summary_points=[SummaryPoint(text="Capital expenditure outlay is ₹1,50,000 crore.", para_no="45")],
         mcqs=[
             MCQItem(
                 question="What capital expenditure outlay is proposed in paragraph 45?",
@@ -153,3 +157,19 @@ def test_cross_speech_citation_rejected():
     res = validate_study_set(gen, wrong_speech_chunks, "2025-26", "Full", required_mcqs=1)
     assert res.status == "insufficient_source_material"
     assert any("Cross-speech" in r for r in res.rejected_reasons)
+
+
+def test_summary_point_with_ungrounded_number_is_dropped_but_mcq_shortfall_keeps_summary():
+    gen = GeneratedStudySet(
+        summary_points=[
+            SummaryPoint(text="Capital expenditure outlay is ₹1,50,000 crore.", para_no="45"),
+            SummaryPoint(text="Outlay rises by 37 per cent over last year.", para_no="45"),
+        ],
+        mcqs=[],
+    )
+    res = validate_study_set(gen, _sample_chunks(), "2025-26", "Full", required_mcqs=5)
+    # Not enough MCQs -> MCQ status insufficient, but the verified summary point survives
+    assert res.status == "insufficient_source_material"
+    assert res.mcqs == []
+    assert [sp.text for sp in res.summary_points] == ["Capital expenditure outlay is ₹1,50,000 crore."]
+    assert any("ungrounded number" in r for r in res.rejected_reasons)

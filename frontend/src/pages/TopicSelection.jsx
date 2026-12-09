@@ -3,76 +3,26 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Navbar from '../components/Navbar';
 
-const DEFAULT_TOPICS = [
-  {
-    id: 'agriculture',
-    name: 'Agriculture',
-    icon: 'agriculture',
-    paraCount: 18,
-    featured: true,
-    subtitle: 'Primary Priority',
-    description:
-      'KCC loan limit enhancement to ₹5 lakh, PM Dhan-Dhaanya Krishi Yojana across 100 districts, and the 6-year Mission for Aatmanirbharta in Pulses.',
-    available: true,
-  },
-  {
-    id: 'income-tax',
-    name: 'Income Tax',
-    icon: 'receipt_long',
-    paraCount: 14,
-    description: 'Revised New Tax Regime slabs, ₹12 lakh rebate threshold, TDS rationalization, and senior citizen exemptions.',
-    available: true,
-  },
-  {
-    id: 'banking',
-    name: 'Banking & Financial Sector',
-    icon: 'savings',
-    paraCount: 12,
-    description: 'FDI limit in insurance raised to 100%, NaBFID partial credit enhancement, and Grameen Credit Score.',
-    available: true,
-  },
-  {
-    id: 'msme',
-    name: 'MSME & Industry',
-    icon: 'factory',
-    paraCount: 15,
-    description: 'Revised MSME investment and turnover limits, customized credit cards for micro enterprises, and Fund of Funds.',
-    available: true,
-  },
-  {
-    id: 'infrastructure',
-    name: 'Infrastructure',
-    icon: 'engineering',
-    paraCount: 11,
-    description: '₹1.5 lakh crore interest-free capex loans to states, Asset Monetization Plan 2025–30, and UDAN regional expansion.',
-    available: true,
-  },
-  {
-    id: 'defence',
-    name: 'Defence Capital',
-    icon: 'shield',
-    paraCount: 1,
-    description: 'Fewer than 2 verifiable paragraphs in this speech.',
-    available: false,
-  },
-];
-
 export default function TopicSelection() {
   const [searchParams] = useSearchParams();
   const budgetYear = searchParams.get('year') || '2025–26';
   const speechType = searchParams.get('speech') || 'Full';
-  const [topics, setTopics] = useState(DEFAULT_TOPICS);
+  const [topics, setTopics] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setErrorMsg('');
     api
       .getTopics(budgetYear, speechType)
       .then((res) => {
-        if (active && res.topics?.length) setTopics(res.topics);
+        if (active) setTopics(res.topics || []);
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (active) setErrorMsg(err.message || 'Unable to load topics for this speech.');
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -81,9 +31,16 @@ export default function TopicSelection() {
     };
   }, [budgetYear, speechType]);
 
-  const featuredTopic = topics.find((t) => t.featured) || topics[0];
-  const secondTopic = topics[1];
-  const restTopics = topics.slice(2);
+  const availableTopics = topics.filter((t) => t.available);
+  const featuredTopic = availableTopics[0];
+  const secondTopic = availableTopics[1];
+  const restTopics = topics.filter((t) => t !== featuredTopic && t !== secondTopic);
+
+  // Every link carries the selected year + speech so the summary/quiz use the same speech.
+  const topicQuery = (t) =>
+    `year=${encodeURIComponent(budgetYear)}&speech=${encodeURIComponent(speechType)}&topic=${encodeURIComponent(t.name)}`;
+  const coverageLabel = (t) =>
+    t.paraCount == null ? 'Coverage not checked yet' : `${t.paraCount} matching paragraphs`;
 
   return (
     <div className="bg-warm-parchment text-charcoal font-body min-h-screen relative overflow-x-hidden">
@@ -102,7 +59,7 @@ export default function TopicSelection() {
               Budget Topics
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-balance">
-              Select a topic to read paragraph-cited summaries or launch a 5-MCQ topic practice quiz.
+              Select a topic to read paragraph-cited summaries or launch a practice quiz.
             </p>
           </div>
           <Link
@@ -115,6 +72,17 @@ export default function TopicSelection() {
             Change Year
           </Link>
         </div>
+
+        {loading && (
+          <p className="font-body text-body-lg text-light-on-surface-variant" role="status">
+            Checking which topics this speech covers… (the server may take up to a minute to wake up)
+          </p>
+        )}
+        {!loading && errorMsg && (
+          <p className="rounded-lg bg-light-secondary-container border border-muted-copper p-4 font-body text-body-md text-light-on-secondary-container" role="alert">
+            {errorMsg}
+          </p>
+        )}
 
         {/* Asymmetrical Bento Grid of Topics */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
@@ -130,27 +98,27 @@ export default function TopicSelection() {
                   <div>
                     <h2 className="font-headline text-headline-md text-pure-white">{featuredTopic.name}</h2>
                     <p className="font-label text-label-sm text-warm-stone tabular-nums">
-                      {featuredTopic.paraCount} Paragraphs Cited · {featuredTopic.subtitle || 'Primary Priority'}
+                      {coverageLabel(featuredTopic)}{featuredTopic.subtitle ? ` · ${featuredTopic.subtitle}` : ''}
                     </p>
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm">
-                  5 Verified MCQs
+                  Source-grounded
                 </span>
               </header>
               <p className="font-body text-body-lg text-warm-stone">{featuredTopic.description}</p>
               <footer className="flex flex-wrap items-center gap-3 pt-4 border-t border-dark-outline-variant">
                 <Link
-                  to={`/summary?topic=${encodeURIComponent(featuredTopic.name)}`}
+                  to={`/summary?${topicQuery(featuredTopic)}`}
                   className="btn-3d inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-dark-surface-container-high text-warm-parchment border border-dark-outline-variant hover:border-muted-copper font-label text-label-lg"
                 >
                   Study Summary
                 </Link>
                 <Link
-                  to="/exam/setup"
+                  to={`/exam/setup?${topicQuery(featuredTopic)}`}
                   className="btn-3d inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-muted-copper text-on-copper hover:bg-dark-secondary font-label text-label-lg"
                 >
-                  5-MCQ Quiz
+                  Practice Quiz
                 </Link>
                 <Link
                   to={`/timeline?topic=${encodeURIComponent(featuredTopic.name)}`}
@@ -177,28 +145,28 @@ export default function TopicSelection() {
                   <div>
                     <h2 className="font-headline text-headline-md text-charcoal">{secondTopic.name}</h2>
                     <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                      {secondTopic.paraCount} Paragraphs Cited
+                      {coverageLabel(secondTopic)}
                     </p>
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm">
-                  5 Verified MCQs
+                  Source-grounded
                 </span>
               </header>
               <p className="font-body text-body-md text-light-on-surface-variant">{secondTopic.description}</p>
               <footer className="flex flex-col gap-2 pt-3 border-t border-warm-stone">
                 <div className="flex items-center gap-2">
                   <Link
-                    to={`/summary?topic=${encodeURIComponent(secondTopic.name)}`}
+                    to={`/summary?${topicQuery(secondTopic)}`}
                     className="flex-1 text-center px-3.5 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone hover:border-muted-copper font-label text-label-lg"
                   >
                     Study Summary
                   </Link>
                   <Link
-                    to="/exam/setup"
+                    to={`/exam/setup?${topicQuery(secondTopic)}`}
                     className="flex-1 text-center px-3.5 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg"
                   >
-                    5-MCQ Quiz
+                    Practice Quiz
                   </Link>
                 </div>
                 <Link
@@ -228,13 +196,13 @@ export default function TopicSelection() {
                       </span>
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-sage-tint text-on-sage-tint border border-soft-sage font-label text-label-sm shrink-0">
-                      5 Verified MCQs
+                      Source-grounded
                     </span>
                   </div>
                   <div>
                     <h2 className="font-headline text-title-lg text-charcoal">{topic.name}</h2>
                     <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                      {topic.paraCount} Paragraphs Cited
+                      {coverageLabel(topic)}
                     </p>
                   </div>
                 </header>
@@ -242,16 +210,16 @@ export default function TopicSelection() {
                 <footer className="flex flex-col gap-2 pt-3 border-t border-warm-stone">
                   <div className="flex items-center gap-2">
                     <Link
-                      to={`/summary?topic=${encodeURIComponent(topic.name)}`}
+                      to={`/summary?${topicQuery(topic)}`}
                       className="flex-1 text-center px-3 py-2 rounded-md bg-warm-parchment text-charcoal border border-warm-stone font-label text-label-lg"
                     >
                       Study
                     </Link>
                     <Link
-                      to="/exam/setup"
+                      to={`/exam/setup?${topicQuery(topic)}`}
                       className="flex-1 text-center px-3 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg"
                     >
-                      5-MCQ Quiz
+                      Practice Quiz
                     </Link>
                   </div>
                   <Link

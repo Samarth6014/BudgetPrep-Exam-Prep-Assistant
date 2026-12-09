@@ -3,52 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import Navbar from '../components/Navbar';
 
-const DEFAULT_RESULT = {
-  status: 'Completed',
-  subtitle: '2025–26 Full · Agriculture & Banking · 10 MCQs',
-  totalScore: '10.35',
-  maxScore: '15.00',
-  baseMarks: '8.00',
-  timeBonus: '+2.35',
-  accuracy: '80%',
-  countsSummary: '8 Correct · 2 Wrong · 0 Unanswered',
-  timeTaken: '09:18',
-  totalDuration: '15:00',
-  integrityLabel: 'Completed',
-  integrityNote: 'No tab switches detected',
-  items: [
-    {
-      id: 'q1',
-      label: 'Q1 · Correct (+1.00 + 0.35 bonus)',
-      correct: true,
-      complexity: 'Numerical',
-      paraNo: '22',
-      page: 9,
-      question:
-        'Under the Union Budget 2025–26, the short-term loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards (KCC) is enhanced from ₹3 lakh to what amount?',
-      userAnswer: 'B) ₹5 lakh for loans taken through the KCC',
-      explanation: 'Para 22 states the MISS limit is raised from ₹3 lakh to ₹5 lakh for 7.7 crore farmers, fishermen, and dairy farmers.',
-    },
-    {
-      id: 'q2',
-      label: 'Q2 · Wrong (0.00)',
-      correct: false,
-      complexity: 'Recall',
-      paraNo: '12',
-      page: 5,
-      question:
-        'How many districts are targeted under the Prime Minister Dhan-Dhaanya Krishi Yojana announced in Union Budget 2025–26?',
-      userAnswer: 'A) 50 aspirational districts',
-      correctAnswer: 'C) 100 districts with low productivity',
-    },
-  ],
-};
-
 export default function ExamResultsReview() {
   const navigate = useNavigate();
   const { state } = useLocation();
-  const [result, setResult] = useState(state?.results || DEFAULT_RESULT);
-  const wasTerminated = Boolean(state?.terminated || result.status === 'Ended: left exam window');
+  const [result, setResult] = useState(state?.results || null);
+  const wasTerminated = Boolean(state?.terminated || result?.status === 'Ended: left exam window');
 
   useEffect(() => {
     if (!state?.results && state?.attempt_id) {
@@ -58,6 +17,24 @@ export default function ExamResultsReview() {
         .catch(() => {});
     }
   }, [state]);
+
+  if (!result) {
+    return (
+      <div className="bg-warm-parchment text-charcoal font-body min-h-screen">
+        <Navbar />
+        <main className="max-w-xl mx-auto p-gutter-lg flex flex-col gap-4">
+          <h1 className="font-headline text-headline-md text-charcoal">No results to show</h1>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Results appear here after you submit an exam. If the server could not be reached when you submitted, please
+            start a new exam.
+          </p>
+          <Link to="/exam/setup" className="btn-3d self-start px-4 py-2 rounded-md bg-deep-forest-green text-on-forest font-label text-label-lg">
+            Go to exam setup
+          </Link>
+        </main>
+      </div>
+    );
+  }
 
   const statusText = wasTerminated ? 'Ended: left exam window' : result.status;
   const integrityNote = wasTerminated ? 'Auto-submitted on tab switch / blur' : result.integrityNote;

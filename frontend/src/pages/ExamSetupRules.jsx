@@ -1,10 +1,8 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Navbar from '../components/Navbar';
 
-const SPEECH_OPTIONS = ['2025–26 Full', '2024–25 Full', '2024–25 Interim', '2023–24 Full'];
-const TOPIC_OPTIONS = ['Agriculture', 'Banking & Financial Sector', 'Income Tax', 'Infrastructure', 'MSME & Industry'];
 const COUNT_OPTIONS = [
   { count: 5, duration: '07 min 30s' },
   { count: 10, duration: '15 min 00s' },
@@ -14,12 +12,53 @@ const COUNT_OPTIONS = [
 
 export default function ExamSetupRules({ onStartExam }) {
   const navigate = useNavigate();
-  const [selectedSpeeches, setSelectedSpeeches] = useState(['2025–26 Full', '2024–25 Full']);
-  const [selectedTopics, setSelectedTopics] = useState(['Agriculture', 'Banking & Financial Sector']);
+  const [searchParams] = useSearchParams();
+  const prefillYear = searchParams.get('year');
+  const prefillSpeech = searchParams.get('speech') || 'Full';
+  const prefillTopic = searchParams.get('topic');
+
+  const [speechOptions, setSpeechOptions] = useState([]);
+  const [topicOptions, setTopicOptions] = useState([]);
+  const [selectedSpeeches, setSelectedSpeeches] = useState(
+    prefillYear ? [`${prefillYear.replace('-', '–')} ${prefillSpeech}`] : []
+  );
+  const [selectedTopics, setSelectedTopics] = useState(prefillTopic ? [prefillTopic] : []);
   const [questionCount, setQuestionCount] = useState(10);
   const [rulesAccepted, setRulesAccepted] = useState(false);
   const [starting, setStarting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  // Speech and topic choices come from the backend, so they always match what is indexed.
+  useEffect(() => {
+    let active = true;
+    api
+      .getSpeeches()
+      .then((res) => {
+        if (!active) return;
+        const labels = [];
+        (res.years || [])
+          .filter((y) => !y.pending)
+          .forEach((y) => {
+            labels.push(`${y.year} Full`);
+            if (y.hasInterim) labels.push(`${y.year} Interim`);
+          });
+        setSpeechOptions(labels);
+        setSelectedSpeeches((cur) => (cur.length ? cur : labels.slice(0, 1)));
+      })
+      .catch((err) => active && setErrorMsg(err.message || 'Unable to load speeches.'));
+    api
+      .getTopicCatalog()
+      .then((res) => {
+        if (!active) return;
+        const names = (res.topics || []).map((t) => t.name);
+        setTopicOptions(names);
+        setSelectedTopics((cur) => (cur.length ? cur : names.slice(0, 1)));
+      })
+      .catch((err) => active && setErrorMsg(err.message || 'Unable to load topics.'));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const toggleItem = (item, list, setter) => {
     setter(list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
@@ -29,6 +68,10 @@ export default function ExamSetupRules({ onStartExam }) {
 
   const handleStart = async () => {
     if (!rulesAccepted || starting) return;
+    if (!selectedSpeeches.length || !selectedTopics.length) {
+      setErrorMsg('Select at least one speech and one topic.');
+      return;
+    }
     const config = {
       speeches: selectedSpeeches,
       topics: selectedTopics,
@@ -42,12 +85,13 @@ export default function ExamSetupRules({ onStartExam }) {
     setStarting(true);
     setErrorMsg('');
     try {
+      // Questions are generated from the selected speech paragraphs and verified server-side,
+      // so this can take a little while the first time.
       const data = await api.setupExam(config);
       navigate('/exam', { state: data });
     } catch (err) {
+      // Never fall back to placeholder questions: show the reason instead.
       setErrorMsg(err.message || 'Unable to start exam.');
-      // Allow navigating with defaults if backend is offline
-      navigate('/exam', { state: config });
     } finally {
       setStarting(false);
     }
@@ -76,7 +120,7 @@ export default function ExamSetupRules({ onStartExam }) {
               <div className="flex flex-col gap-2">
                 <span className="font-label text-label-sm text-light-on-surface-variant">Budget Speeches</span>
                 <div className="flex flex-wrap gap-2">
-                  {SPEECH_OPTIONS.map((sp) => {
+                  {speechOptions.map((sp) => {
                     const active = selectedSpeeches.includes(sp);
                     return (
                       <button
@@ -99,7 +143,7 @@ export default function ExamSetupRules({ onStartExam }) {
               <div className="flex flex-col gap-2 pt-2">
                 <span className="font-label text-label-sm text-light-on-surface-variant">Topics Included</span>
                 <div className="flex flex-wrap gap-2">
-                  {TOPIC_OPTIONS.map((tp) => {
+                  {topicOptions.map((tp) => {
                     const active = selectedTopics.includes(tp);
                     return (
                       <button
@@ -206,10 +250,10 @@ export default function ExamSetupRules({ onStartExam }) {
 
               <button
                 type="button"
-                disabled={!rulesAccepted}
+                disabled={!rulesAccepted || starting}
                 onClick={handleStart}
                 className={`btn-3d w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border transition-colors duration-state-change ${
-                  rulesAccepted
+                  rulesAccepted && !starting
                     ? 'bg-muted-copper text-on-copper border-muted-copper hover:bg-dark-secondary cursor-pointer'
                     : 'bg-dark-surface-container-highest text-warm-stone border-dark-outline-variant cursor-not-allowed'
                 }`}
@@ -217,8 +261,21 @@ export default function ExamSetupRules({ onStartExam }) {
                 <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                   play_arrow
                 </span>
-                <span className="font-label text-label-lg">I understand &amp; Start Exam</span>
+                <span className="font-label text-label-lg">
+                  {starting ? 'Preparing verified questions…' : 'I understand & Start Exam'}
+                </span>
               </button>
+              {starting && (
+                <p className="font-body text-body-md text-warm-stone" role="status">
+                  Generating questions from the selected speech paragraphs and checking each one against its source.
+                  This can take up to a minute.
+                </p>
+              )}
+              {errorMsg && (
+                <p className="rounded-md bg-light-secondary-container border border-muted-copper p-3 font-body text-body-md text-light-on-secondary-container" role="alert">
+                  {errorMsg}
+                </p>
+              )}
             </article>
           </aside>
         </div>
